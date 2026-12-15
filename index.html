@@ -572,12 +572,12 @@ figure img { width: 100%; max-width: 100%; height: auto; display: block; border-
         <div><dt>Mounting</dt><dd>Rubber caps on the necks: flexible enough to let the glass ring, stiff enough to stop the swing</dd></div>
         <div><dt>Frame</dt><dd>Aluminum extrusion base on a plywood bench, with an aluminum-tube gantry above</dd></div>
         <div><dt>Guides</dt><dd>Two parallel ground-steel rods with linear bearings</dd></div>
-        <div><dt>Drive</dt><dd>NEMA 17 stepper motor and a toothed timing belt</dd></div>
+        <div><dt>Drive</dt><dd>NEMA 17 stepper motor with a <code>DRV8825</code> stepper motor driver, and a toothed timing belt</dd></div>
         <div><dt>Belt return</dt><dd>Idler pulley on a shaft held in split clamp blocks</dd></div>
-        <div><dt>Striker</dt><dd>Push-pull solenoid <code>JF-1039B</code> on the carriage</dd></div>
+        <div><dt>Striker</dt><dd>Push-pull solenoid <code>JF-1039B</code> on the carriage, fired through a 5&nbsp;V relay</dd></div>
         <div><dt>Homing</dt><dd>Inductive proximity sensor <code>LJ12A3</code> (12&nbsp;mm barrel)</dd></div>
         <div><dt>Bottle finder</dt><dd>Adafruit <code>VL53L1X</code> time-of-flight distance sensor on the carriage; a pass along the rail finds where each bottle is</dd></div>
-        <div><dt>Controller</dt><dd>ESP32, shared with KeyGlow, with a <code>DRV8825</code> stepper motor driver and a 5&nbsp;V relay that fires the solenoid</dd></div>
+        <div><dt>Controller</dt><dd>ESP32, shared with KeyGlow</dd></div>
       </dl>
       <figure>
         <img src="img/solenoid.jpg" alt="The carriage plate with a blue-labelled solenoid mounted under a vertical striker rod, riding on two steel rails beside a white timing belt" loading="lazy" width="800" height="1067">

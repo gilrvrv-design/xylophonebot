@@ -340,6 +340,8 @@ figure img { width: 100%; max-width: 100%; height: auto; display: block; border-
 /* ---------- video ---------- */
 .film { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 40px; align-items: center; }
 .film video { width: 100%; max-width: 100%; aspect-ratio: 9 / 16; max-height: 80vh; display: block; background: #000; border-radius: 6px; object-fit: contain; }
+.film.wide { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); }
+.film.wide video { aspect-ratio: 16 / 9; }
 .film-text { display: grid; gap: 14px; }
 .film-text p { color: var(--muted); }
 
@@ -349,7 +351,6 @@ figure img { width: 100%; max-width: 100%; height: auto; display: block; border-
 .yt-play::after { content: ""; position: absolute; left: 50%; top: 50%; width: 64px; height: 44px; margin: -22px 0 0 -32px; border-radius: 12px; background: rgb(23 25 28 / 0.8) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 7l8 5-8 5z' fill='%23fff'/%3E%3C/svg%3E") center / 28px no-repeat; transition: background-color .2s; }
 .yt-play:hover::after, .yt-play:focus-visible::after { background-color: var(--signal); }
 .yt-play:hover img { opacity: .9; }
-.yt video { width: 100%; aspect-ratio: 16 / 9; display: block; background: #000; border-radius: 6px; }
 .yt-play iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .parts-grid > :only-child { grid-column: 1 / -1; }
 
@@ -394,9 +395,10 @@ figure img { width: 100%; max-width: 100%; height: auto; display: block; border-
 
 @media (max-width: 760px) {
   .wrap { gap: 72px; padding-block: 32px 56px; }
-  .idea, .parts-grid, .two, .film { grid-template-columns: 1fr; }
+  .idea, .parts-grid, .two, .film, .film.wide { grid-template-columns: 1fr; }
   .render.wide canvas { aspect-ratio: 16 / 9; }
   .film video { max-width: 340px; justify-self: center; }
+  .film.wide video { max-width: 100%; }
   .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .gallery .wide { grid-column: span 2; }
   .bottle .label, .white { font-size: 0.62rem; }
@@ -560,19 +562,22 @@ figure img { width: 100%; max-width: 100%; height: auto; display: block; border-
       </div>
     </div>
 
+    <div class="film wide">
+      <video controls playsinline preload="metadata" poster="video/web-play-poster.jpg">
+        <source src="video/web-play.mp4" type="video/mp4">
+        Your browser can't play this video.
+      </video>
+      <div class="film-text">
+        <h3 class="sub">The full system</h3>
+        <p>Played from a web page: a click on a bottle sends the carriage there to strike it.</p>
+      </div>
+    </div>
+
     <figure class="yt">
       <a class="yt-play" href="https://youtu.be/XApVdIUF1L4" data-yt="XApVdIUF1L4" target="_blank" rel="noopener" aria-label="Play video: Xylophone auto song test">
         <img src="https://i.ytimg.com/vi/XApVdIUF1L4/hqdefault.jpg" alt="" loading="lazy">
       </a>
       <figcaption>The rig playing a song by itself.</figcaption>
-    </figure>
-
-    <figure class="yt">
-      <video controls playsinline preload="metadata" poster="video/web-play-poster.jpg">
-        <source src="video/web-play.mp4" type="video/mp4">
-        Your browser can't play this video.
-      </video>
-      <figcaption>Played from a web page: a click on a bottle sends the carriage there to strike it.</figcaption>
     </figure>
 
     <div class="parts-grid">

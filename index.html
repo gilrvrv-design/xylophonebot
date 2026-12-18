@@ -340,7 +340,8 @@ figure img { width: 100%; max-width: 100%; height: auto; display: block; border-
 /* ---------- video ---------- */
 .films { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: start; }
 .films figure { display: grid; gap: 10px; margin: 0; }
-.films video { width: 100%; aspect-ratio: 1; display: block; background: #000; border-radius: 6px; object-fit: contain; }
+.films video { width: 100%; aspect-ratio: 16 / 9; display: block; background: #000; border-radius: 6px; object-fit: cover; }
+.films video:fullscreen { object-fit: contain; }
 
 /* ---------- YouTube ---------- */
 .yt-play { position: relative; display: block; aspect-ratio: 16 / 9; border-radius: 6px; overflow: hidden; background: #000; }

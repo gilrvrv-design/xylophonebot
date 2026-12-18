@@ -338,12 +338,9 @@ figure img { width: 100%; max-width: 100%; height: auto; display: block; border-
 }
 
 /* ---------- video ---------- */
-.film { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 40px; align-items: center; }
-.film video { width: 100%; max-width: 100%; aspect-ratio: 9 / 16; max-height: 80vh; display: block; background: #000; border-radius: 6px; object-fit: contain; }
-.film.wide { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); }
-.film.wide video { aspect-ratio: 16 / 9; }
-.film-text { display: grid; gap: 14px; }
-.film-text p { color: var(--muted); }
+.films { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: start; }
+.films figure { display: grid; gap: 10px; margin: 0; }
+.films video { width: 100%; aspect-ratio: 1; display: block; background: #000; border-radius: 6px; object-fit: contain; }
 
 /* ---------- YouTube ---------- */
 .yt-play { position: relative; display: block; aspect-ratio: 16 / 9; border-radius: 6px; overflow: hidden; background: #000; }
@@ -395,10 +392,8 @@ figure img { width: 100%; max-width: 100%; height: auto; display: block; border-
 
 @media (max-width: 760px) {
   .wrap { gap: 72px; padding-block: 32px 56px; }
-  .idea, .parts-grid, .two, .film, .film.wide { grid-template-columns: 1fr; }
+  .idea, .parts-grid, .two, .films { grid-template-columns: 1fr; }
   .render.wide canvas { aspect-ratio: 16 / 9; }
-  .film video { max-width: 340px; justify-self: center; }
-  .film.wide video { max-width: 100%; }
   .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .gallery .wide { grid-column: span 2; }
   .bottle .label, .white { font-size: 0.62rem; }
@@ -551,26 +546,21 @@ figure img { width: 100%; max-width: 100%; height: auto; display: block; border-
       </ol>
     </div>
 
-    <div class="film">
-      <video id="build-video" controls playsinline preload="metadata" poster="video/poster.jpg">
-        <source src="video/build.mp4" type="video/mp4">
-        Your browser can't play this video.
-      </video>
-      <div class="film-text">
-        <h3 class="sub">On the bench</h3>
-        <p>The solenoid striking a bottle.</p>
-      </div>
-    </div>
-
-    <div class="film wide">
-      <video controls playsinline preload="metadata" poster="video/web-play-poster.jpg">
-        <source src="video/web-play.mp4" type="video/mp4">
-        Your browser can't play this video.
-      </video>
-      <div class="film-text">
-        <h3 class="sub">The full system</h3>
-        <p>Played from a web page: a click on a bottle sends the carriage there to strike it.</p>
-      </div>
+    <div class="films">
+      <figure>
+        <video id="build-video" controls playsinline preload="metadata" poster="video/poster.jpg">
+          <source src="video/build.mp4" type="video/mp4">
+          Your browser can't play this video.
+        </video>
+        <figcaption>On the bench: the solenoid striking a bottle.</figcaption>
+      </figure>
+      <figure>
+        <video controls playsinline preload="metadata" poster="video/web-play-poster.jpg">
+          <source src="video/web-play.mp4" type="video/mp4">
+          Your browser can't play this video.
+        </video>
+        <figcaption>The full system, played from a web page: a click on a bottle sends the carriage there to strike it.</figcaption>
+      </figure>
     </div>
 
     <figure class="yt">

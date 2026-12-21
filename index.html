@@ -385,8 +385,8 @@ figure img { width: 100%; max-width: 100%; height: auto; display: block; border-
 .chip::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
 .chip.done { color: var(--done); }
 .chip.wip { color: var(--wip); }
-.chip.started { color: var(--wip); }
-.chip.started::before { background: linear-gradient(90deg, currentColor 50%, transparent 50%); border: 1.5px solid currentColor; width: 5px; height: 5px; }
+.chip.prototype { color: var(--wip); }
+.chip.prototype::before { background: linear-gradient(90deg, currentColor 50%, transparent 50%); border: 1.5px solid currentColor; width: 5px; height: 5px; }
 .chip.next { color: var(--muted); }
 .chip.next::before { background: transparent; border: 1.5px solid currentColor; width: 5px; height: 5px; }
 .next-up { display: grid; gap: 10px; }
@@ -723,7 +723,7 @@ figure img { width: 100%; max-width: 100%; height: auto; display: block; border-
       </li>
       <li>
         <span class="what">LLM connection</span>
-        <span class="chip started">Started</span>
+        <span class="chip prototype">Prototype</span>
         <span class="desc">Turning a typed request into the two-part MIDI file. The first version already arranges songs on the Hub; the prompt is being tuned.</span>
       </li>
     </ul>

@@ -572,7 +572,7 @@ figure img { width: 100%; max-width: 100%; height: auto; display: block; border-
         <div><dt>Belt return</dt><dd>Idler pulley on a shaft held in split clamp blocks</dd></div>
         <div><dt>Striker</dt><dd>Push-pull solenoid <code>JF-1039B</code> on the carriage, fired through a 5&nbsp;V relay on the bench, until a MOSFET driver is fitted</dd></div>
         <div><dt>Homing</dt><dd>Inductive proximity sensor <code>LJ12A3</code> (12&nbsp;mm barrel)</dd></div>
-        <div><dt>Bottle finder</dt><dd>Adafruit <code>VL53L1X</code> time-of-flight distance sensor on the carriage; the firmware refuses a strike where it sees no bottle</dd></div>
+        <div><dt>Bottle finder</dt><dd>Adafruit <code>VL53L1X</code> time-of-flight distance sensor on the carriage; a pass along the rail finds where each bottle is</dd></div>
         <div><dt>Controller</dt><dd>ESP32, the bottle rig. The piano's lights have their own board, the piano rig</dd></div>
       </dl>
       <figure>
@@ -666,7 +666,7 @@ figure img { width: 100%; max-width: 100%; height: auto; display: block; border-
         <div><dt>Light</dt><dd>Addressable RGB LED strip, 144 LEDs per metre (the bench strip today: 60 per metre)</dd></div>
         <div><dt>Length</dt><dd>About 1.22&nbsp;m to cover a full 88-key keyboard</dd></div>
         <div><dt>Controller</dt><dd>The piano rig: its own ESP32 board, a BTF-LIGHTING <code>SP805E</code>, with the strip and a microphone built in</dd></div>
-        <div><dt>Hearing</dt><dd>The microphone names the notes played, on the board or on the site; not yet tried with a real piano</dd></div>
+        <div><dt>Hearing</dt><dd>The microphone names the notes played, on the board or on the site</dd></div>
         <div><dt>Mounting</dt><dd>Along the cabinet edge, just above the keys<span class="tbd">TBD</span></dd></div>
         <div><dt>Power</dt><dd>5&nbsp;V supply sized for the strip</dd></div>
       </dl>
@@ -699,7 +699,7 @@ figure img { width: 100%; max-width: 100%; height: auto; display: block; border-
     <div class="section-head">
       <div class="eyebrow">Progress</div>
       <h2>Where the build stands</h2>
-      <p class="lede">See the work in progress: <a href="https://duet-p8mykg.fly.dev/" target="_blank" rel="noopener">open the site</a>. Its Play page plays a duet with a simulated rig, or with a real rig linked to the site.</p>
+      <p class="lede">See the work in progress: <a href="https://duet-p8mykg.fly.dev/" target="_blank" rel="noopener">open the site</a>. Its Play page plays a duet with a real rig linked to the site, or with a simulated one.</p>
     </div>
     <ul class="tracker">
       <li>
@@ -715,17 +715,17 @@ figure img { width: 100%; max-width: 100%; height: auto; display: block; border-
       <li>
         <span class="what">KeyGlow and the piano rig</span>
         <span class="chip wip">In progress</span>
-        <span class="desc">The lights already guide a pianist on a real piano: <a href="#pianist">see the videos</a>. In Duet, the piano rig (an SP805E board) takes its lights from the site; its microphone is not yet tried with a real piano.</span>
+        <span class="desc">The lights already guide a pianist on a real piano: <a href="#pianist">see the videos</a>. In Duet, the piano rig (an SP805E board) takes its lights from the site and hears the piano through its microphone.</span>
       </li>
       <li>
         <span class="what">Hub</span>
         <span class="chip wip">In progress</span>
-        <span class="desc">The software that runs the show, on a laptop, a Raspberry Pi or in the cloud: the site is the Hub with a simulated rig. It gets songs written and arranged, plans them for the rig, conducts the practice, hears the pianist and grades how it went. A rig at home dials the site over the internet, so no Hub is needed on the home network. Each change runs on a staging site first and reaches the live site only once approved and checked.</span>
+        <span class="desc">The software that runs the show, on a laptop, a Raspberry Pi or in the cloud: the site is a Hub, playing a real rig that dials it or a simulated one. It gets songs written and arranged, plans them for the rig, conducts the practice, hears the pianist and grades how it went. A rig at home dials the site over the internet, so no Hub is needed on the home network.</span>
       </li>
       <li>
         <span class="what">LLM connection</span>
         <span class="chip prototype">Prototype</span>
-        <span class="desc">ChatGPT arranges each MIDI file and recording added on the site as a duet, with rules as the fallback; its instructions are being tuned in the arrange lab. Claude composes a new song from a typed request.</span>
+        <span class="desc">ChatGPT arranges each MIDI file and recording added on the site as a duet, with rules as the fallback. Claude composes a new song from a typed request.</span>
       </li>
     </ul>
   </section>

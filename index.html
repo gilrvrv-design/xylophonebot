@@ -430,13 +430,13 @@ figure img { width: 100%; max-width: 100%; height: auto; display: block; border-
     <div class="hero-head">
       <div class="eyebrow">Working title · human and robot duet · in progress</div>
       <h1>Duet</h1>
-      <p class="lede">Pick a song and Claude writes it as a duet. A robot plays one part on eight tuned glass bottles while KeyGlow lights guide you through the other, and Duet listens, keeps pace with you and shows how the performance went.</p>
+      <p class="lede">Pick a song and Duet arranges it as a duet. A robot plays one part on eight tuned glass bottles while lights over the piano keys guide the pianist through the other. Duet listens, plays along, waits or follows the pianist's pace, and shows how the performance went.</p>
     </div>
 
     <div class="machine" aria-label="Simulation: play a duet with the robot">
       <div class="machine-head">
         <span class="demo-tag">Simulation</span>
-        <span class="part-label">Pre-written examples of what the LLM step will return</span>
+        <span class="part-label">Pre-written examples of the kind of duet the LLM step writes</span>
       </div>
       <div class="prompt">
         <div class="chips" id="chips" role="group" aria-label="Choose a prompt"></div>
@@ -463,7 +463,7 @@ figure img { width: 100%; max-width: 100%; height: auto; display: block; border-
       <div class="controls">
         <div class="btn-row">
           <button class="btn" id="duet-watch" type="button">Play</button>
-          <button class="btn secondary" id="duet-play" type="button">Play the piano part yourself</button>
+          <button class="btn secondary" id="duet-play" type="button">Play the piano part on the keys</button>
         </div>
         <span class="hint" id="duet-status" aria-live="polite">Press Play, or pick another prompt. The LLM writes a duet and both players perform it.</span>
       </div>
@@ -488,22 +488,22 @@ figure img { width: 100%; max-width: 100%; height: auto; display: block; border-
       <li>
         <span class="n">01 · choose</span>
         <h3>Pick a song</h3>
-        <p>Ask for a song on your phone, or bring your own recording or MIDI file. Claude writes it as a duet.</p>
+        <p>On a phone or a computer, pick a song on the site or add a MIDI file or a recording. A transcription service turns a recording into MIDI, and ChatGPT arranges it as a duet, with rules as the fallback. Claude can also compose a new song from a typed request.</p>
       </li>
       <li>
         <span class="n">02 · play</span>
         <h3>Follow the lights</h3>
-        <p>The robot plays its part on the bottles while KeyGlow lights the keys to press.</p>
+        <p>The bottle rig plays its part while the piano rig lights the keys to press. The pianist plays a real piano or the keys on the page, or lets the virtual pianist play the part.</p>
       </li>
       <li>
         <span class="n">03 · listen</span>
-        <h3>It plays with you</h3>
-        <p>Duet listens as you play. It waits when you pause and follows your pace.</p>
+        <h3>It plays along</h3>
+        <p>Duet hears the pianist through the keys on the page, a MIDI keyboard or the piano rig's microphone. Three modes: play along at the song's tempo, wait for each of the pianist's notes, or follow the pianist's pace.</p>
       </li>
       <li>
         <span class="n">04 · review</span>
         <h3>How it went</h3>
-        <p>See how the duet went: the notes you hit, the ones early or late, and the ones you missed.</p>
+        <p>Duet grades the piano part: the notes hit, the ones early or late, the wrong notes and the misses.</p>
       </li>
     </ol>
 
@@ -523,7 +523,7 @@ figure img { width: 100%; max-width: 100%; height: auto; display: block; border-
         <li>
           <span class="n">01 · home</span>
           <h3>Find zero</h3>
-          <p>On power-up the carriage creeps toward the motor end until the inductive sensor sees it. That point becomes position zero.</p>
+          <p>Before each song the carriage creeps toward the motor end until the inductive sensor sees it. That point becomes position zero.</p>
         </li>
         <li>
           <span class="n">02 · travel</span>
@@ -542,14 +542,14 @@ figure img { width: 100%; max-width: 100%; height: auto; display: block; border-
       <figure>
         <video id="build-video" controls playsinline preload="metadata" poster="video/poster.jpg">
           <source src="video/build.mp4" type="video/mp4">
-          Your browser can't play this video.
+          This browser can't play the video.
         </video>
         <figcaption>The solenoid striking a bottle on the bench.</figcaption>
       </figure>
       <figure>
         <video controls playsinline preload="metadata" poster="video/web-play-poster.jpg">
           <source src="video/web-play.mp4" type="video/mp4">
-          Your browser can't play this video.
+          This browser can't play the video.
         </video>
         <figcaption>A click on a bottle in the browser sends the carriage to strike it.</figcaption>
       </figure>
@@ -570,10 +570,10 @@ figure img { width: 100%; max-width: 100%; height: auto; display: block; border-
         <div><dt>Guides</dt><dd>Two parallel ground-steel rods with linear bearings</dd></div>
         <div><dt>Drive</dt><dd>NEMA 17 stepper motor with a <code>DRV8825</code> stepper motor driver, and a toothed timing belt</dd></div>
         <div><dt>Belt return</dt><dd>Idler pulley on a shaft held in split clamp blocks</dd></div>
-        <div><dt>Striker</dt><dd>Push-pull solenoid <code>JF-1039B</code> on the carriage, fired through a 5&nbsp;V relay</dd></div>
+        <div><dt>Striker</dt><dd>Push-pull solenoid <code>JF-1039B</code> on the carriage, fired through a 5&nbsp;V relay on the bench, until a MOSFET driver is fitted</dd></div>
         <div><dt>Homing</dt><dd>Inductive proximity sensor <code>LJ12A3</code> (12&nbsp;mm barrel)</dd></div>
-        <div><dt>Bottle finder</dt><dd>Adafruit <code>VL53L1X</code> time-of-flight distance sensor on the carriage; a pass along the rail finds where each bottle is</dd></div>
-        <div><dt>Controller</dt><dd>ESP32, shared with KeyGlow</dd></div>
+        <div><dt>Bottle finder</dt><dd>Adafruit <code>VL53L1X</code> time-of-flight distance sensor on the carriage; the firmware refuses a strike where it sees no bottle</dd></div>
+        <div><dt>Controller</dt><dd>ESP32, the bottle rig. The piano's lights have their own board, the piano rig</dd></div>
       </dl>
       <figure>
         <img src="img/solenoid.jpg" alt="The carriage plate with a blue-labelled solenoid mounted under a vertical striker rod, riding on two steel rails beside a white timing belt" loading="lazy" width="800" height="1067">
@@ -610,7 +610,7 @@ figure img { width: 100%; max-width: 100%; height: auto; display: block; border-
     <div class="section-head">
       <div class="eyebrow">Player two · the pianist</div>
       <h2>KeyGlow: lights that show the next key</h2>
-      <p class="lede">KeyGlow is an LED strip that runs along the piano just above the keys. When it's the pianist's turn, the light over the right key turns on, so a beginner can play without reading music. The videos show it on a real piano.</p>
+      <p class="lede">KeyGlow is an LED strip that runs along the piano just above the keys. When it's the pianist's turn, the light over the right key turns on, so a beginner can play without reading music. The videos show KeyGlow on a real piano. In Duet, the piano rig lights the keys the same way.</p>
     </div>
 
     <div class="two">
@@ -663,9 +663,10 @@ figure img { width: 100%; max-width: 100%; height: auto; display: block; border-
 
     <div class="parts-grid">
       <dl class="parts">
-        <div><dt>Light</dt><dd>Addressable RGB LED strip, 144 LEDs per metre</dd></div>
+        <div><dt>Light</dt><dd>Addressable RGB LED strip, 144 LEDs per metre (the bench strip today: 60 per metre)</dd></div>
         <div><dt>Length</dt><dd>About 1.22&nbsp;m to cover a full 88-key keyboard</dd></div>
-        <div><dt>Controller</dt><dd>ESP32, shared with the robot</dd></div>
+        <div><dt>Controller</dt><dd>The piano rig: its own ESP32 board, a BTF-LIGHTING <code>SP805E</code>, with the strip and a microphone built in</dd></div>
+        <div><dt>Hearing</dt><dd>The microphone names the notes played, on the board or on the site; not yet tried with a real piano</dd></div>
         <div><dt>Mounting</dt><dd>Along the cabinet edge, just above the keys<span class="tbd">TBD</span></dd></div>
         <div><dt>Power</dt><dd>5&nbsp;V supply sized for the strip</dd></div>
       </dl>
@@ -698,7 +699,7 @@ figure img { width: 100%; max-width: 100%; height: auto; display: block; border-
     <div class="section-head">
       <div class="eyebrow">Progress</div>
       <h2>Where the build stands</h2>
-      <p class="lede">See the work in progress: <a href="https://duet-p8mykg.fly.dev/" target="_blank" rel="noopener">open the emulator</a>.</p>
+      <p class="lede">See the work in progress: <a href="https://duet-p8mykg.fly.dev/" target="_blank" rel="noopener">open the site</a>. Its Play page plays a duet with a simulated rig, or with a real rig linked to the site.</p>
     </div>
     <ul class="tracker">
       <li>
@@ -709,22 +710,22 @@ figure img { width: 100%; max-width: 100%; height: auto; display: block; border-
       <li>
         <span class="what">Robot control</span>
         <span class="chip wip">In progress</span>
-        <span class="desc">The code that drives the stepper and fires the solenoid. Until it's finished, the robot can't play a song.</span>
+        <span class="desc">The firmware that drives the stepper, fires the solenoid and lights the keys. It is built and tested: it runs as the site's simulated rig and in emulators, and every board builds. A duet from the site is not yet played on the real rig.</span>
       </li>
       <li>
-        <span class="what">KeyGlow</span>
+        <span class="what">KeyGlow and the piano rig</span>
         <span class="chip wip">In progress</span>
-        <span class="desc">The lights already guide a pianist on a real piano: <a href="#pianist">see the videos</a>.</span>
+        <span class="desc">The lights already guide a pianist on a real piano: <a href="#pianist">see the videos</a>. In Duet, the piano rig (an SP805E board) takes its lights from the site; its microphone is not yet tried with a real piano.</span>
       </li>
       <li>
         <span class="what">Hub</span>
         <span class="chip wip">In progress</span>
-        <span class="desc">The software on a laptop or Raspberry Pi that runs the show: it gets songs written, sends them to the robot, listens to the pianist and shows how the performance went.</span>
+        <span class="desc">The software that runs the show, on a laptop, a Raspberry Pi or in the cloud: the site is the Hub with a simulated rig. It gets songs written and arranged, plans them for the rig, conducts the practice, hears the pianist and grades how it went. A rig at home dials the site over the internet, so no Hub is needed on the home network. Each change runs on a staging site first and reaches the live site only once approved and checked.</span>
       </li>
       <li>
         <span class="what">LLM connection</span>
         <span class="chip prototype">Prototype</span>
-        <span class="desc">Turning a typed request into the two-part MIDI file. The first version already arranges songs on the Hub; the prompt is being tuned.</span>
+        <span class="desc">ChatGPT arranges each MIDI file and recording added on the site as a duet, with rules as the fallback; its instructions are being tuned in the arrange lab. Claude composes a new song from a typed request.</span>
       </li>
     </ul>
   </section>
@@ -1211,7 +1212,7 @@ figure img { width: 100%; max-width: 100%; height: auto; display: block; border-
     p.chip = b;
   });
 
-  const meta = p => "→ LLM → MIDI · " + p.bars.length + " bars · call, answer, together, swap";
+  const meta = p => "→ LLM → duet · " + p.bars.length + " bars · call, answer, together, swap";
 
   function layout() {
     const w = roll.clientWidth || 600;
@@ -1442,8 +1443,8 @@ figure img { width: 100%; max-width: 100%; height: auto; display: block; border-
     const echoed = piece.callNotes.filter(played).length;
     stop(true);
     statusEl.textContent = auto
-      ? "That's the duet. Play it again, try the other prompt, or play the piano part yourself."
-      : "You played " + hit + " of " + total + " notes. The robot answered " + echoed + " of your " + piece.callNotes.length + " call notes and never dropped the beat.";
+      ? "That's the duet. Play it again, try another prompt, or play the piano part on the keys."
+      : "Played " + hit + " of " + total + " notes. The robot answered " + echoed + " of the pianist's " + piece.callNotes.length + " call notes and never dropped the beat.";
   }
 
   function stop(keepScore) {

@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
-/* Layout: one column under a sticky nav. The page follows the duet: idea, system, then each player (robot, pianist), then progress. Each player gets its own demo; the hero plays both together. */
+/* Layout: one column under a sticky nav. The page follows the duet: idea, how it works and the system, then each player (robot, pianist), then progress and a way to try it. Each player gets its own demo; the hero plays both together. */
 :root {
   --ground: #eef0f2;      /* aluminum, faint blue bias */
   --panel: #f8f9fa;
@@ -31,7 +31,7 @@
   --skin: #f3ece6;
   --hand-line: #2a2623;
   --done: #1f7a4a;
-  --wip: #a8650a;
+  --wip: #8f5508;      /* 5.3:1 on --ground */
   --font-display: "Archivo", "Arial Narrow", Arial, sans-serif;
   --font-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
@@ -94,7 +94,7 @@ body::before {
 .nav-links::-webkit-scrollbar { display: none; }
 .nav-links a {
   font: 500 0.85rem/1 var(--font-body); color: var(--muted); text-decoration: none;
-  padding: 8px 10px; border-radius: 4px; white-space: nowrap;
+  padding: 0 10px; min-height: 44px; display: inline-flex; align-items: center; border-radius: 4px; white-space: nowrap;
 }
 .nav-links a:hover { color: var(--ink); background: var(--panel); }
 .nav-links a.active { color: var(--signal); }
@@ -104,7 +104,7 @@ body::before {
 section, header.hero { scroll-margin-top: calc(68px + env(safe-area-inset-top, 0px)); }
 
 .eyebrow {
-  font: 500 0.75rem/1 var(--font-mono);
+  font: 500 0.75rem/1.4 var(--font-mono);
   letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted);
 }
 h1, h2 { font-family: var(--font-display); text-wrap: balance; margin: 0; }
@@ -139,8 +139,8 @@ p { margin: 0; max-width: 62ch; }
 }
 .machine { padding: 22px clamp(14px, 3vw, 32px) 20px; display: grid; gap: 16px; }
 .machine-head { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline; justify-content: space-between; }
-.demo-tag { font: 500 0.7rem/1 var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--signal); }
-.part-label { font: 500 0.72rem/1 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.demo-tag { font: 500 0.75rem/1 var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--signal); }
+.part-label { font: 500 0.75rem/1.3 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
 .instrument { display: grid; gap: 10px; }
 
 .prompt {
@@ -156,7 +156,7 @@ p { margin: 0; max-width: 62ch; }
   font: 500 0.85rem/1.2 var(--font-body); padding: 8px 12px; border-radius: 99px;
   display: inline-flex; gap: 8px; align-items: baseline;
 }
-.chip-btn small { font: 500 0.66rem/1 var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.chip-btn small { font: 500 0.75rem/1 var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
 .chip-btn:hover { border-color: var(--ink); }
 .chip-btn[aria-pressed="true"] { border-color: var(--signal); color: var(--signal); background: color-mix(in srgb, var(--signal) 8%, var(--panel)); }
 .chip-btn:focus-visible { outline: 3px solid var(--signal); outline-offset: 2px; }
@@ -168,7 +168,7 @@ p { margin: 0; max-width: 62ch; }
 .lane.you { top: 62px; border-bottom: 0; }
 .lane-label {
   position: absolute; left: 6px; z-index: 4; padding: 2px 5px; border-radius: 3px;
-  font: 500 0.64rem/1 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase;
+  font: 500 0.75rem/1 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase;
   color: var(--muted); background: var(--panel);
 }
 .lane.robot .lane-label { top: 2px; }
@@ -177,7 +177,7 @@ p { margin: 0; max-width: 62ch; }
 .note {
   position: absolute; height: 28px; border-radius: 4px; padding-left: 6px;
   display: flex; align-items: center; overflow: hidden; white-space: nowrap;
-  font: 500 0.7rem/1 var(--font-mono); color: #fff;
+  font: 500 0.75rem/1 var(--font-mono); color: #fff;
 }
 .note.robot { top: 24px; background: var(--glass); }
 .note.robot.echo { background: transparent; color: var(--glass-hi); border: 1.5px dashed var(--glass-hi); }
@@ -186,7 +186,7 @@ p { margin: 0; max-width: 62ch; }
 .sec {
   position: absolute; top: 0; bottom: 0; padding: 2px 0 0 5px; pointer-events: none;
   border-left: 1px dashed var(--signal);
-  font: 500 0.62rem/1.2 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--signal);
+  font: 500 0.75rem/1.2 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--signal);
 }
 .note.you { top: 68px; background: var(--signal); }
 .note.you.ok { background: var(--done); }
@@ -197,7 +197,7 @@ p { margin: 0; max-width: 62ch; }
 .playhead { position: absolute; top: 0; bottom: 0; left: 22%; width: 2px; background: var(--ink); z-index: 3; }
 .btn.secondary { background: transparent; color: var(--ink); }
 .btn-row { display: flex; flex-wrap: wrap; gap: 10px; }
-.prompt-label { font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--signal); }
+.prompt-label { font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--signal); }
 .prompt-text { color: var(--ink); }
 .prompt-out { color: var(--muted); }
 
@@ -249,7 +249,7 @@ p { margin: 0; max-width: 62ch; }
 .led { width: 64%; max-width: 9px; aspect-ratio: 1; justify-self: center; border-radius: 50%; background: var(--led-off); transition: background 120ms, box-shadow 160ms; }
 .led.on { background: var(--signal); box-shadow: 0 0 10px 3px var(--led-glow); }
 .keys { position: relative; display: flex; height: clamp(120px, 20vw, 190px); }
-.key { appearance: none; padding: 0; cursor: pointer; font: 500 0.7rem/1 var(--font-mono); transition: background 120ms, transform 80ms; }
+.key { appearance: none; padding: 0; cursor: pointer; font: 500 0.75rem/1 var(--font-mono); transition: background 120ms, transform 80ms; }
 .key:focus-visible { outline: 3px solid var(--signal); outline-offset: 2px; z-index: 3; }
 .white {
   flex: 1; background: var(--key-w); color: var(--muted);
@@ -290,6 +290,8 @@ p { margin: 0; max-width: 62ch; }
 .btn:hover { background: var(--signal); border-color: var(--signal); color: #fff; }
 .btn:focus-visible { outline: 3px solid var(--signal); outline-offset: 2px; }
 .btn:disabled { opacity: 0.5; cursor: default; }
+a.btn { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
+.btn.cta { font-size: 1rem; padding-inline: 22px; }
 
 /* ---------- idea ---------- */
 .idea { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: start; }
@@ -333,7 +335,7 @@ figure img { width: 100%; max-width: 100%; height: auto; display: block; border-
 .render.wide canvas { aspect-ratio: 21 / 9; }
 .render-tag {
   position: absolute; top: 10px; left: 10px;
-  font: 500 0.68rem/1 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase;
+  font: 500 0.75rem/1 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase;
   color: #3b4148; background: rgb(255 255 255 / 0.75); padding: 5px 7px; border-radius: 3px;
 }
 
@@ -360,13 +362,52 @@ figure img { width: 100%; max-width: 100%; height: auto; display: block; border-
 .parts dt { font: 500 0.78rem/1.6 var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
 .parts dd { margin: 0; }
 .parts code { font: 500 0.88em var(--font-mono); }
-.tbd { font: 500 0.72rem/1 var(--font-mono); color: var(--signal); margin-left: 6px; white-space: nowrap; }
+.tbd { font: 500 0.75rem/1 var(--font-mono); color: var(--signal); margin-left: 6px; white-space: nowrap; }
 
 /* ---------- gallery ---------- */
 .gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .gallery figure img { aspect-ratio: 4 / 3; object-fit: cover; }
 .gallery .wide { grid-column: span 2; }
 .gallery .wide img { aspect-ratio: 16 / 9; }
+
+/* ---------- the dock in 3D (dock/viewer.js fills it) ---------- */
+.dock3d {
+  --on: var(--ink);
+  display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 16px 24px;
+  border: 1px solid var(--rule); border-radius: 6px; background: var(--panel); padding: 12px;
+}
+.dock3d-view { position: relative; min-height: 440px; border-radius: 4px; overflow: hidden; background: #dfe2e6; }
+.dock3d-view canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; }
+.dock3d-view canvas:active { cursor: grabbing; }
+.dock3d-wait, .dv-wait { position: absolute; inset: 0; margin: 0; max-width: none; display: grid; place-items: center; padding: 16px; text-align: center; font: 500 0.88rem/1.4 var(--font-mono); color: #3b4148; }
+.dv-tags span { position: absolute; left: 0; top: 0; padding: 3px 8px; border-radius: 3px; font: 500 0.75rem/1.3 var(--font-mono); white-space: nowrap; background: #17191c; color: #fff; pointer-events: none; }
+.dv-info { position: absolute; left: 10px; right: 10px; bottom: 10px; max-width: 520px; background: #fff; color: #17191c; border-radius: 4px; padding: 8px 12px; font-size: 0.9rem; line-height: 1.4; }
+.dv-info b { display: block; font-weight: 600; }
+.dock3d-side { display: grid; gap: 16px; align-content: start; }
+.dock3d label { display: block; font: 600 0.9rem/1.4 var(--font-body); }
+.dock3d label span { float: right; font-weight: 400; color: var(--muted); }
+.dock3d input[type=range] { display: block; width: 100%; height: 44px; margin: 0; accent-color: var(--signal); }
+.dock3d .dv-h { margin: 0 0 8px; font: 500 0.75rem/1 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.dv-btn {
+  appearance: none; cursor: pointer; min-height: 44px; padding: 4px 10px; border-radius: 4px;
+  border: 1px solid var(--rule); background: var(--ground); color: var(--ink); font: 500 0.88rem/1.2 var(--font-body);
+}
+.dv-btn:hover { border-color: var(--ink); }
+.dv-btn:focus-visible { outline: 3px solid var(--signal); outline-offset: 2px; }
+.dv-levels { display: grid; gap: 6px; }
+.dv-lv { display: grid; grid-template-columns: minmax(0, 1fr) 62px; gap: 6px; }
+.dv-lv .dv-btn:first-child { display: flex; align-items: center; gap: 10px; text-align: left; }
+.dv-lv .dv-btn:first-child::before { content: ""; flex: none; width: 16px; height: 16px; border-radius: 3px; border: 2px solid var(--on); }
+.dv-lv .dv-btn[aria-pressed=true]:first-child::before { background: var(--on); box-shadow: inset 0 0 0 2px var(--ground); }
+.dv-lv .dv-btn[aria-pressed=false]:first-child { color: var(--muted); }
+.dv-views { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+
+/* ---------- the end ---------- */
+.foot { border-top: 1px solid var(--rule); }
+.foot-inner { max-width: 1040px; margin: 0 auto; padding-block: 24px 40px; display: grid; gap: 8px; font-size: 0.88rem; color: var(--muted); }
+.foot-links { list-style: none; margin: 0 0 4px; padding: 0; display: flex; flex-wrap: wrap; gap: 0 20px; }
+.foot-links a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); font-weight: 500; text-underline-offset: 3px; }
+.foot-links a:hover { color: var(--signal); }
 
 /* ---------- progress ---------- */
 .tracker { list-style: none; margin: 0; padding: 0; display: grid; }
@@ -378,7 +419,7 @@ figure img { width: 100%; max-width: 100%; height: auto; display: block; border-
 .tracker .what { font: 700 1.05rem/1.3 var(--font-display); font-stretch: 90%; }
 .tracker .desc { grid-column: 1 / -1; color: var(--muted); font-size: 0.95rem; }
 .chip {
-  font: 500 0.72rem/1 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase;
+  font: 500 0.75rem/1 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase;
   border: 1px solid currentColor; border-radius: 99px; padding: 6px 10px; white-space: nowrap;
   display: inline-flex; align-items: center; gap: 6px;
 }
@@ -399,9 +440,12 @@ figure img { width: 100%; max-width: 100%; height: auto; display: block; border-
   .render.wide canvas { aspect-ratio: 16 / 9; }
   .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .gallery .wide { grid-column: span 2; }
-  .bottle .label, .white { font-size: 0.62rem; }
-  .brand { display: none; }
-  .nav-links { margin-left: 0; }
+  .bottle .label, .white { font-size: 0.75rem; }
+  .dock3d { grid-template-columns: 1fr; padding: 8px; }
+  .dock3d-view { position: sticky; top: calc(53px + env(safe-area-inset-top, 0px)); z-index: 1; min-height: 0; height: min(70vw, 52svh); }
+  .nav-inner { gap: 12px; }
+  .nav-links { gap: 0; }
+  .nav-links a { padding-inline: 7px; }
 }
 @media (max-width: 420px) {
   .parts div, .roles div { grid-template-columns: 1fr; gap: 2px; }
@@ -414,9 +458,9 @@ figure img { width: 100%; max-width: 100%; height: auto; display: block; border-
     <a class="brand" href="#top">Duet</a>
     <div class="nav-links" id="nav-links">
       <a href="#idea">Idea</a>
-      <a href="#how">How it works</a>
-      <a href="#robot">The robot</a>
-      <a href="#pianist">The pianist</a>
+      <a href="#how">How</a>
+      <a href="#robot">Robot</a>
+      <a href="#pianist">Pianist</a>
       <a href="#progress">Progress</a>
     </div>
   </div>
@@ -431,6 +475,7 @@ figure img { width: 100%; max-width: 100%; height: auto; display: block; border-
       <div class="eyebrow">Working title · human and robot duet · in progress</div>
       <h1>Duet</h1>
       <p class="lede">Pick a song and Duet arranges it as a duet. A robot plays one part on eight tuned glass bottles while lights over the piano keys guide the pianist through the other. Duet listens, plays along, waits or follows the pianist's pace, and shows how the performance went.</p>
+      <div class="btn-row"><a class="btn cta" href="https://duet-p8mykg.fly.dev/">Try the live demo</a></div>
     </div>
 
     <div class="machine" aria-label="Simulation: play a duet with the robot">
@@ -506,6 +551,26 @@ figure img { width: 100%; max-width: 100%; height: auto; display: block; border-
         <p>See how the duet went: the notes hit, the ones early or late, and the ones missed.</p>
       </li>
     </ol>
+
+  </section>
+
+  <!-- ===================== THE SYSTEM ===================== -->
+  <section class="section" id="system">
+    <div class="section-head">
+      <div class="eyebrow">The system</div>
+      <h2>How the parts connect</h2>
+    </div>
+
+    <div class="two">
+      <figure class="wide">
+        <div class="sketch">
+          <a href="img/system-architecture.svg" target="_blank" rel="noopener">
+            <img src="img/system-architecture.svg" width="1280" height="1126" loading="lazy" alt="The Duet system: the Hub's components, the rig's components and hardware, and the people and services around them">
+          </a>
+        </div>
+        <figcaption>Fig. 1 — System architecture. Tap to open full size.</figcaption>
+      </figure>
+    </div>
 
   </section>
 
@@ -674,7 +739,11 @@ figure img { width: 100%; max-width: 100%; height: auto; display: block; border-
 
     <div class="block" id="dock">
       <h3 class="sub">KeyGlow Dock</h3>
-      <p class="lede">The portable demo rig: a small keyboard on a box holding the piano rig's board, a USB hub and a battery. <a href="dock/">Turn it in 3D</a>.</p>
+      <p class="lede">The portable demo rig: a small keyboard on a box holding the piano rig's board, a USB hub and a battery. Drag the model to turn it, pull its levels apart or tap a part to name it. <a href="dock/">Open it full screen</a>.</p>
+      <div class="dock3d" id="dock3d">
+        <div class="dock3d-view" id="dock3d-view"><p class="dock3d-wait">The 3D model loads here.</p></div>
+        <div class="dock3d-side" id="dock3d-side"></div>
+      </div>
     </div>
 
     <div class="gallery">
@@ -692,26 +761,6 @@ figure img { width: 100%; max-width: 100%; height: auto; display: block; border-
       </figure>
     </div>
 
-
-  </section>
-
-  <!-- ===================== THE SYSTEM ===================== -->
-  <section class="section" id="system">
-    <div class="section-head">
-      <div class="eyebrow">The system</div>
-      <h2>How the parts connect</h2>
-    </div>
-
-    <div class="two">
-      <figure class="wide">
-        <div class="sketch">
-          <a href="img/system-architecture.svg" target="_blank" rel="noopener">
-            <img src="img/system-architecture.svg" width="1280" height="1126" loading="lazy" alt="The Duet system: the Hub's components, the rig's components and hardware, and the people and services around them">
-          </a>
-        </div>
-        <figcaption>Fig. 1 — System architecture. Tap to open full size.</figcaption>
-      </figure>
-    </div>
 
   </section>
 
@@ -751,8 +800,30 @@ figure img { width: 100%; max-width: 100%; height: auto; display: block; border-
     </ul>
   </section>
 
+  <!-- ===================== TRY IT ===================== -->
+  <section class="section end" id="try">
+    <div class="section-head">
+      <div class="eyebrow">Try it</div>
+      <h2>Play a duet on the live site</h2>
+      <p class="lede">The live site runs Duet with a simulated robot. Its Play page plays a duet in the browser.</p>
+    </div>
+    <div class="btn-row"><a class="btn cta" href="https://duet-p8mykg.fly.dev/">Try the live demo</a></div>
+  </section>
+
 </div>
 </div>
+
+<footer class="foot gutter">
+  <div class="foot-inner">
+    <ul class="foot-links">
+      <li><a href="https://duet-p8mykg.fly.dev/">Live demo</a></li>
+      <li><a href="https://github.com/gilrvrv-design/Duet">Source code</a></li>
+      <li><a href="https://github.com/gilrvrv-design/xylophonebot">This site's source</a></li>
+    </ul>
+    <p>Type: Archivo and IBM Plex, under the SIL Open Font License. 3D: three.js, under the MIT License.</p>
+    <p>2026</p>
+  </div>
+</footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
@@ -1539,6 +1610,35 @@ figure img { width: 100%; max-width: 100%; height: auto; display: block; border-
   }));
   // ================= concept renders: one clay scene, three cameras =================
   if (window.THREE) renders();
+
+  // ================= the KeyGlow Dock in 3D: its 1 MB model loads only when the module comes near =================
+  // It uses the page's three.js; OrbitControls is not on cdnjs, so it comes from jsdelivr at the same version.
+  const ORBIT = "https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js";
+  const dockBox = document.getElementById("dock3d"), dockWait = dockBox.querySelector(".dock3d-wait");
+  const script = src => new Promise((ok, fail) => {
+    const s = document.createElement("script");
+    s.src = src; s.onload = ok; s.onerror = fail;
+    document.head.appendChild(s);
+  });
+  async function loadDock() {
+    dockWait.textContent = "Loading the 3D model";
+    try {
+      await Promise.all([script(ORBIT), script("dock/dock.js"), script("dock/viewer.js")]);
+      dockViewer(document.getElementById("dock3d-view"), document.getElementById("dock3d-side"), "h4");
+      dockWait.remove();
+    } catch (e) {
+      document.getElementById("dock3d-side").replaceChildren();
+      dockWait.textContent = "The 3D model can't load in this browser. The renders below show the dock.";
+    }
+  }
+  if (window.THREE) {
+    const near = new IntersectionObserver(es => {
+      if (!es[0].isIntersecting) return;
+      near.disconnect();
+      loadDock();
+    }, { rootMargin: "800px 0px" });
+    near.observe(dockBox);
+  } else dockWait.textContent = "The 3D model can't load in this browser. The renders below show the dock.";
 
   function renders() {
     const T = THREE;

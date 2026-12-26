@@ -408,6 +408,7 @@ figure img { width: 100%; max-width: 100%; height: auto; display: block; border-
 .foot-links { list-style: none; margin: 0 0 4px; padding: 0; display: flex; flex-wrap: wrap; gap: 0 20px; }
 .foot-links a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); font-weight: 500; text-underline-offset: 3px; }
 .foot-links a:hover { color: var(--signal); }
+.foot-inner p a { color: inherit; text-underline-offset: 3px; }
 
 /* ---------- progress ---------- */
 .tracker { list-style: none; margin: 0; padding: 0; display: grid; }
@@ -426,8 +427,6 @@ figure img { width: 100%; max-width: 100%; height: auto; display: block; border-
 .chip::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
 .chip.done { color: var(--done); }
 .chip.wip { color: var(--wip); }
-.chip.prototype { color: var(--wip); }
-.chip.prototype::before { background: linear-gradient(90deg, currentColor 50%, transparent 50%); border: 1.5px solid currentColor; width: 5px; height: 5px; }
 .chip.next { color: var(--muted); }
 .chip.next::before { background: transparent; border: 1.5px solid currentColor; width: 5px; height: 5px; }
 .next-up { display: grid; gap: 10px; }
@@ -559,6 +558,7 @@ figure img { width: 100%; max-width: 100%; height: auto; display: block; border-
     <div class="section-head">
       <div class="eyebrow">The system</div>
       <h2>How the parts connect</h2>
+      <p class="lede">The live demo runs the Hub with a simulated rig: the rig's real firmware, running on simulated hardware, not a mock.</p>
     </div>
 
     <div class="two">
@@ -769,7 +769,7 @@ figure img { width: 100%; max-width: 100%; height: auto; display: block; border-
     <div class="section-head">
       <div class="eyebrow">Progress</div>
       <h2>Where the build stands</h2>
-      <p class="lede">See the work in progress: <a href="https://duet-p8mykg.fly.dev/" target="_blank" rel="noopener">open the site</a>. Its Play page plays a duet with a real rig linked to the site, or with a simulated one.</p>
+      <p class="lede">See the work in progress: <a href="https://duet-p8mykg.fly.dev/" target="_blank" rel="noopener">open the site</a>. Its Play page plays a duet with a real rig linked to the site, or with a simulated one: the rig's real firmware, running on simulated hardware.</p>
     </div>
     <ul class="tracker">
       <li>
@@ -790,12 +790,27 @@ figure img { width: 100%; max-width: 100%; height: auto; display: block; border-
       <li>
         <span class="what">Hub</span>
         <span class="chip wip">In progress</span>
-        <span class="desc">The software that runs the show, on a laptop, a Raspberry Pi or in the cloud: the site is a Hub, playing a real rig that dials it or a simulated one. It gets songs written and arranged, plans them for the rig, conducts the practice, hears the pianist and grades how it went. A rig at home dials the site over the internet, so no Hub is needed on the home network.</span>
+        <span class="desc">The software that runs the show, on a laptop, a Raspberry Pi or in the cloud: the site is a Hub, playing a real rig that dials it or a simulated one running the rig's real firmware. It gets songs written and arranged, plans them for the rig, conducts the practice, hears the pianist and grades how it went. A rig at home dials the site over the internet, so no Hub is needed on the home network.</span>
       </li>
       <li>
         <span class="what">LLM connection</span>
-        <span class="chip prototype">Prototype</span>
-        <span class="desc">ChatGPT arranges each MIDI file and recording added on the site as a duet, with rules as the fallback.</span>
+        <span class="chip done">Done</span>
+        <span class="desc">ChatGPT arranges each MIDI file and recording added on the site as a duet: the tune for the pianist, a second voice for the bottles, checked and repaired for the rig, with rules as the fallback.</span>
+      </li>
+      <li>
+        <span class="what">Finding the tune</span>
+        <span class="chip done">Done</span>
+        <span class="desc">Trees learned from other people's music find a song's tune note by note, whoever plays it, scoring 97 to 99% on unseen pop songs. Arranging and the piano levels use it.</span>
+      </li>
+      <li>
+        <span class="what">Recordings to MIDI</span>
+        <span class="chip done">Done</span>
+        <span class="desc">SheetSage2, built on MERT, turns a recording added on the site into MIDI, on a transcription service of its own, a second machine started for each recording. Its weights are CC BY-NC 4.0, for non-commercial use only.</span>
+      </li>
+      <li>
+        <span class="what">Hearing the pianist</span>
+        <span class="chip done">Done</span>
+        <span class="desc">From the microphone, the Hub names each note played and checks the ones it waits for, chords too; the piano rig's microphone has heard a real piano. Spotify's Basic Pitch can listen instead, and so far has heard simulated sound only. The bottle rig has no microphone.</span>
       </li>
     </ul>
   </section>
@@ -805,7 +820,7 @@ figure img { width: 100%; max-width: 100%; height: auto; display: block; border-
     <div class="section-head">
       <div class="eyebrow">Try it</div>
       <h2>Play a duet on the live site</h2>
-      <p class="lede">The live site runs Duet with a simulated robot. Its Play page plays a duet in the browser.</p>
+      <p class="lede">The live site plays a simulated rig: the rig's real firmware, running on simulated hardware, not a mock. Its Play page plays a duet in the browser.</p>
     </div>
     <div class="btn-row"><a class="btn cta" href="https://duet-p8mykg.fly.dev/">Try the live demo</a></div>
   </section>
@@ -821,6 +836,7 @@ figure img { width: 100%; max-width: 100%; height: auto; display: block; border-
       <li><a href="https://github.com/gilrvrv-design/xylophonebot">This site's source</a></li>
     </ul>
     <p>Type: Archivo and IBM Plex, under the SIL Open Font License. 3D: three.js, under the MIT License.</p>
+    <p>On the live site, recordings to MIDI: <a href="https://huggingface.co/m-a-p/SheetSage2">SheetSage2</a> by Junyan Jiang, Ruibin Yuan et al. (m-a-p), on MERT-v2-FullSong (both CC BY-NC 4.0, non-commercial). Hearing: <a href="https://github.com/spotify/basic-pitch">Basic Pitch</a> by Spotify (Apache 2.0).</p>
     <p>2026</p>
   </div>
 </footer>

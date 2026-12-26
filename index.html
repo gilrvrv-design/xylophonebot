@@ -3,7 +3,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>:root{color-scheme:light}img{max-width:100%}</style>
-<title>Duet</title>
+<title>Duet: a piano duet with a robot that plays bottles</title>
+<meta name="description" content="Duet turns any song into a duet for a person at the piano and a robot that plays a xylophone made of glass bottles, with lights over the keys that guide even a novice pianist.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://xylophonebot.com/">
+<meta property="og:title" content="Duet: a piano duet with a robot that plays bottles">
+<meta property="og:description" content="Any song as a duet for a person at the piano and a robot playing a xylophone of glass bottles. Lights over the keys show what to play.">
+<meta property="og:image" content="https://xylophonebot.com/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f5fd1'/%3E%3Cpath d='M14 5h4v6c3 2 4 4 4 7v7a2 2 0 0 1-2 2h-8a2 2 0 0 1-2-2v-7c0-3 1-5 4-7z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -356,6 +364,34 @@ figure img { width: 100%; max-width: 100%; height: auto; display: block; border-
 .yt-play iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .parts-grid > :only-child { grid-column: 1 / -1; }
 
+/* ---------- folded detail: what a builder wants, out of a visitor's way ---------- */
+.more { border-block: 1px solid var(--rule); }
+.more > summary { cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 52px; font: 500 0.85rem/1.3 var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink); }
+.more > summary::-webkit-details-marker { display: none; }
+.more > summary::after { content: "+"; font: 500 1.3rem/1 var(--font-mono); color: var(--signal); }
+.more[open] > summary::after { content: "–"; }
+.more > summary:hover { color: var(--signal); }
+.more > summary:focus-visible { outline: 3px solid var(--signal); outline-offset: 2px; }
+.more-body { display: grid; gap: 28px; padding: 8px 0 28px; }
+
+/* ---------- the system in three boxes ---------- */
+.flow { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.15fr) auto minmax(0, 1fr); gap: 14px; align-items: center; }
+.flow-box { border: 1px solid var(--rule); border-top: 2px solid var(--ink); background: var(--panel); border-radius: 4px; padding: 16px; display: grid; gap: 6px; align-content: start; }
+.flow-box.hub { border-top-color: var(--signal); }
+.flow-box b { font: 800 1.1rem/1.2 var(--font-display); font-stretch: 85%; }
+.flow-box span { color: var(--muted); font-size: 0.92rem; }
+.flow-pair { display: grid; gap: 14px; }
+.flow-arrow { font: 500 1.4rem/1 var(--font-mono); color: var(--signal); text-align: center; }
+.flow-arrow::before { content: "→"; }
+.hero-film { max-width: 760px; }
+@media (min-width: 900px) {
+  .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 40px; align-items: center; }
+  .hero-film { max-width: none; }
+}
+.btn-row { align-items: center; }
+.textlink { color: var(--ink); font-weight: 500; text-underline-offset: 3px; padding: 10px 4px; }
+.textlink:hover { color: var(--signal); }
+
 /* ---------- parts ---------- */
 .parts-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 40px; align-items: start; }
 .parts { margin: 0; display: grid; }
@@ -436,7 +472,8 @@ figure img { width: 100%; max-width: 100%; height: auto; display: block; border-
 
 @media (max-width: 760px) {
   .wrap { gap: 72px; padding-block: 32px 56px; }
-  .idea, .parts-grid, .two, .films { grid-template-columns: 1fr; }
+  .idea, .parts-grid, .two, .films, .flow { grid-template-columns: 1fr; }
+  .flow-arrow::before { content: "↓"; }
   .render.wide canvas { aspect-ratio: 16 / 9; }
   .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .gallery .wide { grid-column: span 2; }
@@ -475,18 +512,34 @@ figure img { width: 100%; max-width: 100%; height: auto; display: block; border-
       <div class="eyebrow">Human and robot duet · in progress</div>
       <h1>Duet</h1>
       <p class="lede hero-text">Duet turns any song into a duet for a human and a robot, with lights on the keys that guide even a novice pianist at their own pace.</p>
-      <div class="btn-row"><a class="btn cta" href="#demo">Play a duet</a><a class="btn cta secondary" href="https://duet-p8mykg.fly.dev/">Try the live demo</a></div>
+      <div class="btn-row"><a class="btn cta" href="https://duet-p8mykg.fly.dev/">Try the live demo</a><a class="textlink" href="#demo">or hear a sample duet ↓</a></div>
+    </div>
+
+    <figure class="yt hero-film">
+      <a class="yt-play" href="https://youtu.be/XApVdIUF1L4" data-yt="XApVdIUF1L4" target="_blank" rel="noopener" aria-label="Play video: the bottle rig playing a song by itself">
+        <img src="img/yt-XApVdIUF1L4.jpg" alt="" width="1280" height="720">
+      </a>
+      <figcaption>The robot: eight glass bottles and one striker, playing a song by itself.</figcaption>
+    </figure>
+  </header>
+
+  <!-- ===================== SAMPLE DUET: both players ===================== -->
+  <section class="section" id="sample">
+    <div class="section-head">
+      <div class="eyebrow">Sample duet</div>
+      <h2>Hear both players together</h2>
+      <p class="lede">Three sample duets of the kind Duet writes. Press Play to watch the robot and the pianist take turns, or play the piano part on the keys.</p>
     </div>
 
     <div class="machine" id="demo" aria-label="Simulation: play a duet with the robot">
       <div class="machine-head">
         <span class="demo-tag">Simulation</span>
-        <span class="part-label">Pre-written examples of the kind of duet the LLM step writes</span>
+        <span class="part-label">Three samples, written ahead of time</span>
       </div>
       <div class="prompt">
-        <div class="chips" id="chips" role="group" aria-label="Choose a prompt"></div>
+        <div class="chips" id="chips" role="group" aria-label="Choose a request"></div>
         <div class="prompt-line">
-          <span class="prompt-label">Prompt</span>
+          <span class="prompt-label">Request</span>
           <span class="prompt-text" id="prompt-text"></span>
           <span class="prompt-out" id="prompt-out"></span>
         </div>
@@ -510,10 +563,10 @@ figure img { width: 100%; max-width: 100%; height: auto; display: block; border-
           <button class="btn" id="duet-watch" type="button">Play</button>
           <button class="btn secondary" id="duet-play" type="button">Play the piano part on the keys</button>
         </div>
-        <span class="hint" id="duet-status" aria-live="polite">Press Play, or pick another prompt. The LLM writes a duet and both players perform it.</span>
+        <span class="hint" id="duet-status" aria-live="polite">Press Play, or pick another request. Duet writes both parts and both players perform them.</span>
       </div>
     </div>
-  </header>
+  </section>
 
   <!-- ===================== IDEA ===================== -->
   <section class="section" id="idea">
@@ -559,9 +612,24 @@ figure img { width: 100%; max-width: 100%; height: auto; display: block; border-
     <div class="section-head">
       <div class="eyebrow">The system</div>
       <h2>How the parts connect</h2>
-      <p class="lede">The live demo runs the Hub with a simulated rig: the rig's real firmware, running on simulated hardware, not a mock.</p>
+      <p class="lede">A song goes into the Hub, the program that runs the duet. The Hub writes both parts, then leads the two players through them.</p>
     </div>
 
+    <div class="flow" role="img" aria-label="A song goes to the Hub; the Hub drives the piano rig and the bottle rig">
+      <div class="flow-box"><b>A song</b><span>One from the list, a MIDI file, a recording, or a few words describing it.</span></div>
+      <div class="flow-arrow" aria-hidden="true"></div>
+      <div class="flow-box hub"><b>The Hub</b><span>Finds the melody, writes a part for each player, lights the keys, listens to the piano and keeps the two together.</span></div>
+      <div class="flow-arrow" aria-hidden="true"></div>
+      <div class="flow-pair">
+        <div class="flow-box"><b>Piano rig</b><span>Lights over the keys and a microphone, for the pianist.</span></div>
+        <div class="flow-box"><b>Bottle rig</b><span>A carriage and a striker under eight bottles: the robot.</span></div>
+      </div>
+    </div>
+
+    <details class="more">
+      <summary>The full system diagram</summary>
+      <div class="more-body">
+        <p>The live demo runs the Hub with a simulated rig: the rig's real firmware, running on simulated hardware, not a mock.</p>
     <div class="two">
       <figure class="wide">
         <div class="sketch">
@@ -572,6 +640,9 @@ figure img { width: 100%; max-width: 100%; height: auto; display: block; border-
         <figcaption>Fig. 1 — System architecture. Tap to open full size.</figcaption>
       </figure>
     </div>
+      </div>
+    </details>
+
 
   </section>
 
@@ -621,13 +692,20 @@ figure img { width: 100%; max-width: 100%; height: auto; display: block; border-
       </figure>
     </div>
 
-    <figure class="yt">
-      <a class="yt-play" href="https://youtu.be/XApVdIUF1L4" data-yt="XApVdIUF1L4" target="_blank" rel="noopener" aria-label="Play video: Xylophone auto song test">
-        <img src="https://i.ytimg.com/vi/XApVdIUF1L4/hqdefault.jpg" alt="" loading="lazy">
-      </a>
-      <figcaption>The rig playing a song by itself.</figcaption>
-    </figure>
+    <div class="gallery">
+      <figure class="wide">
+        <img src="img/rails.jpg" alt="Low view along the two steel rails and white belt toward the carriage and its solenoid" loading="lazy" width="800" height="600">
+        <figcaption>Looking down the rails.</figcaption>
+      </figure>
+      <figure>
+        <img src="img/bench.jpg" alt="The builder at the workbench in front of a pegboard wall full of hand tools" loading="lazy" width="800" height="450">
+        <figcaption>At the bench.</figcaption>
+      </figure>
+    </div>
 
+    <details class="more">
+      <summary>Build details: parts and more photos</summary>
+      <div class="more-body">
     <div class="parts-grid">
       <dl class="parts">
         <div><dt>Instrument</dt><dd>Eight tuned glass bottles, one per note</dd></div>
@@ -636,7 +714,7 @@ figure img { width: 100%; max-width: 100%; height: auto; display: block; border-
         <div><dt>Guides</dt><dd>Two parallel ground-steel rods with linear bearings</dd></div>
         <div><dt>Drive</dt><dd>NEMA 17 stepper motor with a <code>DRV8825</code> stepper motor driver, and a toothed timing belt</dd></div>
         <div><dt>Belt return</dt><dd>Idler pulley on a shaft held in split clamp blocks</dd></div>
-        <div><dt>Striker</dt><dd>Push-pull solenoid <code>JF-1039B</code> on the carriage, fired through a 5&nbsp;V relay on the bench, until a MOSFET driver is fitted</dd></div>
+        <div><dt>Striker</dt><dd>Push-pull solenoid <code>JF-1039B</code> on the carriage, fired through a 5&nbsp;V relay</dd></div>
         <div><dt>Homing</dt><dd>Inductive proximity sensor <code>LJ12A3</code> (12&nbsp;mm barrel)</dd></div>
         <div><dt>Bottle finder</dt><dd>Adafruit <code>VL53L1X</code> time-of-flight distance sensor on the carriage; a pass along the rail finds where each bottle is</dd></div>
         <div><dt>Controller</dt><dd>ESP32, the bottle rig. The piano's lights have their own board, the piano rig</dd></div>
@@ -646,29 +724,22 @@ figure img { width: 100%; max-width: 100%; height: auto; display: block; border-
         <figcaption>The carriage: solenoid underneath, striker rod pointing up.</figcaption>
       </figure>
     </div>
-
-    <div class="gallery">
-      <figure class="wide">
+        <div class="gallery">
+          <figure class="wide">
         <img src="img/rig.jpg" alt="The full rig on a workbench: a rectangular aluminum gantry over the rail assembly, with two wine bottles standing underneath" loading="lazy" width="800" height="600">
         <figcaption>The whole rig. The bottles hang from the top bar of the gantry.</figcaption>
       </figure>
-      <figure>
+          <figure>
         <img src="img/motor.jpg" alt="Black stepper motor bolted to an aluminum plate, driving the timing belt, with a proximity sensor below" loading="lazy" width="800" height="1067">
         <figcaption>Motor end: stepper, pulley and homing sensor.</figcaption>
       </figure>
-      <figure>
+          <figure>
         <img src="img/idler.jpg" alt="Idler pulley on a vertical shaft between split clamp blocks at the end of the rails" loading="lazy" width="800" height="1067">
         <figcaption>Idler end, where the belt turns around.</figcaption>
       </figure>
-      <figure>
-        <img src="img/rails.jpg" alt="Low view along the two steel rails and white belt toward the carriage and its solenoid" loading="lazy" width="800" height="600">
-        <figcaption>Looking down the rails.</figcaption>
-      </figure>
-      <figure>
-        <img src="img/bench.jpg" alt="The builder at the workbench in front of a pegboard wall full of hand tools" loading="lazy" width="800" height="450">
-        <figcaption>At the bench.</figcaption>
-      </figure>
-    </div>
+        </div>
+      </div>
+    </details>
   </section>
 
   <!-- ===================== THE PIANIST ===================== -->
@@ -682,24 +753,27 @@ figure img { width: 100%; max-width: 100%; height: auto; display: block; border-
     <div class="two">
       <figure class="yt wide">
         <a class="yt-play" href="https://youtu.be/tzQjoWPFCco" data-yt="tzQjoWPFCco" target="_blank" rel="noopener" aria-label="Play video: KeyGlow Product Walkthrough">
-          <img src="https://i.ytimg.com/vi/tzQjoWPFCco/hqdefault.jpg" alt="" loading="lazy">
+          <img src="img/yt-tzQjoWPFCco.jpg" alt="" loading="lazy" width="1280" height="720">
         </a>
         <figcaption>V1 — KeyGlow product walkthrough.</figcaption>
       </figure>
       <figure class="yt">
         <a class="yt-play" href="https://youtu.be/eSn9eizmjg0" data-yt="eSn9eizmjg0" target="_blank" rel="noopener" aria-label="Play video: Imagine being played by KeyGlow">
-          <img src="https://i.ytimg.com/vi/eSn9eizmjg0/hqdefault.jpg" alt="" loading="lazy">
+          <img src="img/yt-eSn9eizmjg0.jpg" alt="" loading="lazy" width="1280" height="720">
         </a>
         <figcaption>V2 — Imagine being played by KeyGlow.</figcaption>
       </figure>
       <figure class="yt">
         <a class="yt-play" href="https://youtu.be/MVEPzqU0ilY" data-yt="MVEPzqU0ilY" target="_blank" rel="noopener" aria-label="Play video: Playing Music With KeyGlow">
-          <img src="https://i.ytimg.com/vi/MVEPzqU0ilY/hqdefault.jpg" alt="" loading="lazy">
+          <img src="img/yt-MVEPzqU0ilY.jpg" alt="" loading="lazy" width="1280" height="720">
         </a>
         <figcaption>V3 — Playing music with KeyGlow.</figcaption>
       </figure>
     </div>
 
+    <details class="more">
+      <summary>Build details: the light strip and how it is mounted</summary>
+      <div class="more-body">
     <div class="two">
       <figure class="render">
         <canvas id="render-a" role="img" aria-label="Clay render of a piano keyboard section with a thin LED strip under the cabinet lip; one key is lit blue."></canvas>
@@ -726,17 +800,18 @@ figure img { width: 100%; max-width: 100%; height: auto; display: block; border-
         <figcaption>Fig. 2 — Side section. One option: mount the strip on the cabinet edge, aimed down.</figcaption>
       </figure>
     </div>
-
     <div class="parts-grid">
       <dl class="parts">
         <div><dt>Light</dt><dd>Addressable RGB LED strip, 144 LEDs per metre</dd></div>
         <div><dt>Length</dt><dd>About 1.22&nbsp;m to cover a full 88-key keyboard</dd></div>
         <div><dt>Controller</dt><dd>The piano rig: its own ESP32 board, a BTF-LIGHTING <code>SP805E</code>, with the strip and a microphone built in</dd></div>
-        <div><dt>Hearing</dt><dd>The microphone names the notes played, on the board or on the site</dd></div>
-        <div><dt>Mounting</dt><dd>Along the cabinet edge, just above the keys<span class="tbd">TBD</span></dd></div>
+        <div><dt>Hearing</dt><dd>The microphone names the notes played, on the board or on the Hub</dd></div>
+        <div><dt>Mounting</dt><dd>Along the cabinet edge, just above the keys</dd></div>
         <div><dt>Power</dt><dd>5&nbsp;V supply sized for the strip</dd></div>
       </dl>
     </div>
+      </div>
+    </details>
 
     <div class="block" id="dock">
       <h3 class="sub">KeyGlow Dock</h3>
@@ -747,6 +822,9 @@ figure img { width: 100%; max-width: 100%; height: auto; display: block; border-
       </div>
     </div>
 
+    <details class="more">
+      <summary>More views of the dock</summary>
+      <div class="more-body">
     <div class="gallery">
       <figure class="wide">
         <img src="img/dock-exploded.jpg" alt="Render, exploded from top to bottom: two clamps holding a light strip, a small keyboard, the deck plate, and the box" loading="lazy" width="1200" height="860">
@@ -761,8 +839,8 @@ figure img { width: 100%; max-width: 100%; height: auto; display: block; border-
         <figcaption>R4 — Assembled.</figcaption>
       </figure>
     </div>
-
-
+      </div>
+    </details>
   </section>
 
   <!-- ===================== PROGRESS ===================== -->
@@ -770,7 +848,7 @@ figure img { width: 100%; max-width: 100%; height: auto; display: block; border-
     <div class="section-head">
       <div class="eyebrow">Progress</div>
       <h2>Where the build stands</h2>
-      <p class="lede">Try it on the <a href="https://duet-p8mykg.fly.dev/" target="_blank" rel="noopener">live site</a>.</p>
+      <p class="lede">Try it on the <a href="https://duet-p8mykg.fly.dev/" target="_blank" rel="noopener">live demo</a>.</p>
     </div>
     <ul class="tracker">
       <li>
@@ -791,12 +869,12 @@ figure img { width: 100%; max-width: 100%; height: auto; display: block; border-
       <li>
         <span class="what">Hub</span>
         <span class="chip wip">In progress</span>
-        <span class="desc">Runs the live site with the prototype rigs.</span>
+        <span class="desc">Runs the live demo, and the prototype rigs.</span>
       </li>
       <li>
-        <span class="what">LLM and models</span>
+        <span class="what">AI and models</span>
         <span class="chip wip">In progress</span>
-        <span class="desc">ChatGPT composes and arranges the duet. SheetSage2 turns a recording into notes. A melody model finds the tune. Pitch detection hears the pianist.</span>
+        <span class="desc">ChatGPT composes and arranges the duet. SheetSage2 turns a recording into notes. A melody model, <a href="https://github.com/gilrvrv-design/melodyline">melodyline</a>, finds the melody. Pitch detection hears the pianist.</span>
       </li>
     </ul>
   </section>
@@ -805,10 +883,19 @@ figure img { width: 100%; max-width: 100%; height: auto; display: block; border-
   <section class="section end" id="try">
     <div class="section-head">
       <div class="eyebrow">Try it</div>
-      <h2>Play a duet on the live site</h2>
-      <p class="lede">The live site plays a simulated rig: the rig's real firmware, running on simulated hardware, not a mock. Its Play page plays a duet in the browser.</p>
+      <h2>Play a duet in the live demo</h2>
+      <p class="lede">The live demo plays a duet in the browser, on a piano on the screen and simulated bottles: the rig's real firmware, running on simulated hardware.</p>
     </div>
     <div class="btn-row"><a class="btn cta" href="https://duet-p8mykg.fly.dev/">Try the live demo</a></div>
+  </section>
+
+  <!-- ===================== ABOUT ===================== -->
+  <section class="section" id="about">
+    <div class="section-head">
+      <div class="eyebrow">About</div>
+      <h2>Built in the open</h2>
+      <p class="lede">Duet is a work in progress, and all of it is public: the Hub, the firmware of both rigs and the print files of the dock are on <a href="https://github.com/gilrvrv-design/Duet">GitHub</a>. Questions and ideas are welcome there, as an <a href="https://github.com/gilrvrv-design/Duet/issues">issue</a>.</p>
+    </div>
   </section>
 
 </div>
@@ -822,7 +909,7 @@ figure img { width: 100%; max-width: 100%; height: auto; display: block; border-
       <li><a href="https://github.com/gilrvrv-design/xylophonebot">This site's source</a></li>
     </ul>
     <p>Type: Archivo and IBM Plex, under the SIL Open Font License. 3D: three.js, under the MIT License.</p>
-    <p>On the live site, recordings to MIDI: <a href="https://huggingface.co/m-a-p/SheetSage2">SheetSage2</a> by Junyan Jiang, Ruibin Yuan et al. (m-a-p), on MERT-v2-FullSong (both CC BY-NC 4.0, non-commercial). Hearing: <a href="https://github.com/spotify/basic-pitch">Basic Pitch</a> by Spotify (Apache 2.0).</p>
+    <p>In the live demo, recordings to MIDI: <a href="https://huggingface.co/m-a-p/SheetSage2">SheetSage2</a> by Junyan Jiang, Ruibin Yuan et al. (m-a-p), on MERT-v2-FullSong (both CC BY-NC 4.0, non-commercial). Hearing: <a href="https://github.com/spotify/basic-pitch">Basic Pitch</a> by Spotify (Apache 2.0).</p>
     <p>2026</p>
   </div>
 </footer>
@@ -1306,7 +1393,7 @@ figure img { width: 100%; max-width: 100%; height: auto; display: block; border-
     p.chip = b;
   });
 
-  const meta = p => "→ LLM → duet · " + p.bars.length + " bars · call, answer, together, swap";
+  const meta = p => "→ a duet · " + p.bars.length + " bars · call, answer, together, swap";
 
   function layout() {
     const w = roll.clientWidth || 600;
@@ -1365,13 +1452,13 @@ figure img { width: 100%; max-width: 100%; height: auto; display: block; border-
     }
     // Type the prompt, then "compose" the two parts into the score.
     let i = 0;
-    statusEl.textContent = "Sending the prompt…";
+    statusEl.textContent = "Sending the request…";
     typer = setInterval(() => {
       i += 2;
       textEl.textContent = full.slice(0, i);
       if (i >= full.length) {
         clearInterval(typer);
-        statusEl.textContent = "The LLM is writing both parts…";
+        statusEl.textContent = "Writing both parts…";
         setTimeout(() => {
           if (piece !== p) return;
           outEl.textContent = meta(p);

@@ -419,6 +419,8 @@ figure img { width: 100%; max-width: 100%; height: auto; display: block; border-
 .tracker li:first-child { border-top: 1px solid var(--rule); }
 .tracker .what { font: 700 1.05rem/1.3 var(--font-display); font-stretch: 90%; }
 .tracker .desc { grid-column: 1 / -1; color: var(--muted); font-size: 0.95rem; }
+.tracker .models { margin: 0; padding-left: 1.2em; display: grid; gap: 4px; }
+.tracker .models li { display: list-item; padding: 0; border: 0; }
 .chip {
   font: 500 0.75rem/1 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase;
   border: 1px solid currentColor; border-radius: 99px; padding: 6px 10px; white-space: nowrap;
@@ -793,24 +795,15 @@ figure img { width: 100%; max-width: 100%; height: auto; display: block; border-
         <span class="desc">The software that runs the show, on a laptop, a Raspberry Pi or in the cloud: the site is a Hub, playing a real rig that dials it or a simulated one running the rig's real firmware. It gets songs written and arranged, plans them for the rig, conducts the practice, hears the pianist and grades how it went. A rig at home dials the site over the internet, so no Hub is needed on the home network.</span>
       </li>
       <li>
-        <span class="what">LLM connection</span>
+        <span class="what">LLM and models</span>
         <span class="chip done">Done</span>
-        <span class="desc">ChatGPT arranges each MIDI file and recording added on the site as a duet: the tune for the pianist, a second voice for the bottles, checked and repaired for the rig, with rules as the fallback.</span>
-      </li>
-      <li>
-        <span class="what">Finding the tune</span>
-        <span class="chip done">Done</span>
-        <span class="desc">Trees learned from other people's music find a song's tune note by note, whoever plays it, scoring 97 to 99% on unseen pop songs. Arranging and the piano levels use it.</span>
-      </li>
-      <li>
-        <span class="what">Recordings to MIDI</span>
-        <span class="chip done">Done</span>
-        <span class="desc">SheetSage2, built on MERT, turns a recording added on the site into MIDI, on a transcription service of its own, a second machine started for each recording. Its weights are CC BY-NC 4.0, for non-commercial use only.</span>
-      </li>
-      <li>
-        <span class="what">Hearing the pianist</span>
-        <span class="chip done">Done</span>
-        <span class="desc">From the microphone, the Hub names each note played and checks the ones it waits for, chords too; the piano rig's microphone has heard a real piano. Spotify's Basic Pitch can listen instead, and so far has heard simulated sound only. The bottle rig has no microphone.</span>
+        <ul class="desc models">
+          <li>ChatGPT composes songs and arranges them as duets. Rules are the fallback.</li>
+          <li>SheetSage2 turns a recording into MIDI, on a second machine.</li>
+          <li>A model learned from other music finds the tune in a song.</li>
+          <li>The microphone hears the notes played; the piano rig's has heard a real piano.</li>
+          <li>Basic Pitch can listen instead; tried on simulated sound only.</li>
+        </ul>
       </li>
     </ul>
   </section>

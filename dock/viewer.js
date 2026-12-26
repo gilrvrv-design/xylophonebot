@@ -1,4 +1,4 @@
-// The KeyGlow Dock in 3D: turn it, pull its levels apart, cut it open from the top, tap a part to name it.
+// The KeyGlow Dock in 3D: turn it, pull its levels apart, tap a part to name it.
 // Needs THREE (r128), THREE.OrbitControls and window.DOCK (dock.js). Used by /dock/ and by the home page.
 // dockViewer(view, side, heading) fills `view` with the stage and `side` with its controls; `heading` is the
 // tag of the controls' group titles, so they sit at the right level of the page around them.
@@ -17,18 +17,17 @@ const VIEWS={Front:[0,-1,.12],Back:[0,1,.12],Left:[-1,0,.12],Right:[1,0,.12],Top
 // the stage and the controls
 const wait=el('div','dv-wait','Loading the 3D model'),tagBox=el('div','dv-tags'),info=el('div','dv-info');info.setAttribute('role','status');info.hidden=true;
 view.append(wait,tagBox,info);
-const slider=(text,min,max,value)=>{const l=el('label','dv-slider',text),v=el('span'),i=el('input');Object.assign(i,{type:'range',min,max,value});l.append(v,i);side.append(l);return [i,v]};
-const [ex]=slider('Pull the levels apart',0,100,0),[cutIn,cutv]=slider('Cut open from the top ',4,95,95);
+const ex=el('input'),exLabel=el('label','dv-slider','Pull the levels apart');Object.assign(ex,{type:'range',min:0,max:100,value:0});exLabel.append(ex);side.append(exLabel);
 const group=(title,box)=>{const s=el('section');s.append(el(heading,'dv-h',title),box);side.append(s)};
 const levelsBox=el('div','dv-levels'),viewsBox=el('div','dv-views'),reset=el('button','dv-btn','Start over');
 group('Levels, top to bottom',levelsBox);group('Look from',viewsBox);side.append(reset);
 
 const scene=new T.Scene(),cam=new T.PerspectiveCamera(30,1,10,6000);cam.up.set(0,0,1);
-const gl=new T.WebGLRenderer({antialias:true,alpha:true});gl.setPixelRatio(Math.min(devicePixelRatio,2));gl.localClippingEnabled=true;gl.outputEncoding=T.sRGBEncoding;view.prepend(gl.domElement);
+const gl=new T.WebGLRenderer({antialias:true,alpha:true});gl.setPixelRatio(Math.min(devicePixelRatio,2));gl.outputEncoding=T.sRGBEncoding;view.prepend(gl.domElement);
 gl.domElement.setAttribute('role','img');gl.domElement.setAttribute('aria-label','3D model of the dock with the piano on top');
 scene.add(new T.HemisphereLight(0xffffff,0x9aa8a5,.78));
 for(const [x,y,z,i] of [[-250,-350,500,.62],[400,250,150,.32],[0,0,-400,.18]]){const l=new T.DirectionalLight(0xffffff,i);l.position.set(x,y,z);scene.add(l)}
-const plane=new T.Plane(new T.Vector3(0,0,-1),1e4),orb=new T.OrbitControls(cam,gl.domElement);orb.enableDamping=!calm;orb.dampingFactor=.12;orb.minDistance=80;orb.maxDistance=3200;
+const orb=new T.OrbitControls(cam,gl.domElement);orb.enableDamping=!calm;orb.dampingFactor=.12;orb.minDistance=80;orb.maxDistance=3200;
 const dec=(s,A)=>{const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return new A(u.buffer)};
 const groups={},pick=[],parts={};
 for(const k in LIFT){groups[k]=new T.Group();scene.add(groups[k])}
@@ -36,11 +35,10 @@ for(const [id,lv,color,n,v,f] of window.DOCK){
   const g=new T.BufferGeometry(),q=dec(v,Int16Array),p=new Float32Array(q.length);for(let i=0;i<q.length;i++)p[i]=q[i]/60;
   g.setAttribute('position',new T.BufferAttribute(p,3));g.setIndex(new T.BufferAttribute(dec(f,n<65536?Uint16Array:Uint32Array),1));g.computeVertexNormals();
   const c=new T.Color(color).convertSRGBToLinear(),see=color==='#f2849c';
-  const m=new T.Mesh(g,new T.MeshStandardMaterial({color:c,roughness:see?.35:.75,metalness:0,emissive:c.clone(),emissiveIntensity:color==='#ffd84a'?.7:see?.18:0,clippingPlanes:[plane]}));
-  const back=new T.Mesh(g,new T.MeshBasicMaterial({color:c.clone().lerp(new T.Color(1,1,1),.18),side:T.BackSide,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-8,clippingPlanes:[plane]}));   // fills cut walls so they look solid
-  m.userData={id};m.add(back);groups[lv].add(m);pick.push(m);(parts[id]=parts[id]||[]).push(m);
+  const m=new T.Mesh(g,new T.MeshStandardMaterial({color:c,roughness:see?.35:.75,metalness:0,emissive:c.clone(),emissiveIntensity:color==='#ffd84a'?.7:see?.18:0}));
+  m.userData={id};groups[lv].add(m);pick.push(m);(parts[id]=parts[id]||[]).push(m);
 }
-const on=Object.fromEntries(LEVELS.map(l=>[l[0],true])),lvBtn={};let p=0,cut=95,sel=null,raf=0,fly=null;
+const on=Object.fromEntries(LEVELS.map(l=>[l[0],true])),lvBtn={};let p=0,sel=null,raf=0,fly=null;
 const mid=t=>new T.Vector3(159.5,90,42+t*138),half=t=>205+t*62;
 const dist=t=>{const a=Math.tan(cam.fov*Math.PI/360);return Math.max((170+t*300)/2.0/a*1.12,half(t)/a/cam.aspect*1.0)*1.06};
 const tags={};for(const [k,name] of LEVELS)if(TAG[k]){const s=el('span','',name);tagBox.append(s);tags[k]=s}
@@ -60,7 +58,6 @@ function tagpos(){const w=view.clientWidth,h=view.clientHeight,v=new T.Vector3()
     for(const [ux,uy,uw] of used)if(Math.abs(uy-y)<H+3&&x<ux+uw+4&&ux<x+W+4)y=uy+H+3;used.push([x,y,W]);s.style.transform=`translate(${x}px,${y}px)`}}
 function setP(t,quiet){const r=cam.position.distanceTo(orb.target)/dist(p),o=mid(p);p=t;for(const k in LIFT)groups[k].position.z=LIFT[k]*t;
   if(!quiet){const n=mid(t),dv=cam.position.clone().sub(orb.target).normalize();orb.target.add(n.sub(o));cam.position.copy(orb.target).addScaledVector(dv,r*dist(t))}}
-function setCut(z){cut=z;plane.constant=z>=95?1e4:z;cutIn.value=z;cutv.textContent=z>=95?'':z+' mm high'}
 function show(){for(const [k,,gs] of LEVELS){for(const g of gs)groups[g].visible=on[k];lvBtn[k].setAttribute('aria-pressed',on[k])}if(sel&&!vis(parts[sel][0]))choose(null);wake()}
 const vis=m=>m.parent.visible;
 function choose(id){if(sel)for(const m of parts[sel]){m.material.emissive.copy(m.userData.e);m.material.emissiveIntensity=m.userData.i}
@@ -73,16 +70,15 @@ function go(dir,np){const v=cam.position.clone().sub(orb.target),d=v.length(),n=
 for(const [k,name] of LEVELS){const r=el('div','dv-lv'),a=el('button','dv-btn',name),b=el('button','dv-btn','Only');lvBtn[k]=a;b.setAttribute('aria-label','Show only: '+name);
   a.onclick=()=>{on[k]=!on[k];show()};b.onclick=()=>{const solo=LEVELS.every(l=>on[l[0]]===(l[0]===k));for(const l of LEVELS)on[l[0]]=solo||l[0]===k;show()};r.append(a,b);levelsBox.append(r)}
 for(const n in VIEWS){const b=el('button','dv-btn',n);b.onclick=()=>go(VIEWS[n]);viewsBox.append(b)}
-ex.oninput=e=>{fly=null;setCut(95);setP(e.target.value/100);wake()};
-cutIn.oninput=e=>{fly=null;if(p>0){setP(0);ex.value=0}setCut(+e.target.value);wake()};
+ex.oninput=e=>{fly=null;setP(e.target.value/100);wake()};
 const HOME=[-.55,-1,.72];
-reset.onclick=()=>{for(const l of LEVELS)on[l[0]]=true;show();choose(null);setCut(95);go(HOME,0)};
+reset.onclick=()=>{for(const l of LEVELS)on[l[0]]=true;show();choose(null);go(HOME,0)};
 orb.addEventListener('change',wake);orb.addEventListener('start',()=>{fly=null;wake()});
 let dn=null;gl.domElement.addEventListener('pointerdown',e=>dn=[e.clientX,e.clientY]);
 gl.domElement.addEventListener('pointerup',e=>{if(!dn||Math.hypot(e.clientX-dn[0],e.clientY-dn[1])>6)return;const r=view.getBoundingClientRect(),ray=new T.Raycaster();ray.setFromCamera(new T.Vector2((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2),cam);
-  const h=ray.intersectObjects(pick.filter(vis),false).find(x=>x.point.z<plane.constant);choose(h&&h.object.userData.id!==sel?h.object.userData.id:null)});
+  const h=ray.intersectObjects(pick.filter(vis),false)[0];choose(h&&h.object.userData.id!==sel?h.object.userData.id:null)});
 let first=true;
 new ResizeObserver(()=>{const w=view.clientWidth,h=view.clientHeight,r=first?1:cam.position.distanceTo(orb.target)/dist(p);cam.aspect=w/h;cam.updateProjectionMatrix();gl.setSize(w,h,false);
-  if(first){first=false;wait.remove();const d=new T.Vector3(...HOME).normalize();orb.target.copy(mid(0));cam.position.copy(mid(0)).addScaledVector(d,dist(0));show();if(!calm)setTimeout(()=>{if(!fly&&p===0&&cut===95){go(HOME,.75)}},900)}
+  if(first){first=false;wait.remove();const d=new T.Vector3(...HOME).normalize();orb.target.copy(mid(0));cam.position.copy(mid(0)).addScaledVector(d,dist(0));show();if(!calm)setTimeout(()=>{if(!fly&&p===0){go(HOME,.75)}},900)}
   else cam.position.sub(orb.target).setLength(r*dist(p)).add(orb.target);wake()}).observe(view);
 };

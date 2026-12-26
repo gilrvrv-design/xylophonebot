@@ -118,6 +118,8 @@ h2 { font-size: clamp(1.6rem, 3.6vw, 2.3rem); font-weight: 800; font-stretch: 80
 h3.sub { margin: 0; font: 800 1.15rem/1.2 var(--font-display); font-stretch: 85%; }
 p { margin: 0; max-width: 62ch; }
 .lede { font-size: 1.15rem; color: var(--muted); }
+.hero-text { font-size: clamp(1.2rem, 2.4vw, 1.5rem); line-height: 1.45; color: var(--ink); max-width: 40ch; }
+.machine { scroll-margin-top: calc(68px + env(safe-area-inset-top, 0px)); }
 .lede a { color: var(--signal); font-weight: 500; text-underline-offset: 3px; }
 .lede a:hover { color: var(--ink); }
 .tracker .desc a { color: var(--signal); text-underline-offset: 3px; }
@@ -470,13 +472,13 @@ figure img { width: 100%; max-width: 100%; height: auto; display: block; border-
   <!-- ===================== HERO: both players ===================== -->
   <header class="hero" id="top">
     <div class="hero-head">
-      <div class="eyebrow">Working title · human and robot duet · in progress</div>
+      <div class="eyebrow">Human and robot duet · in progress</div>
       <h1>Duet</h1>
-      <p class="lede">Pick a song and Duet arranges it as a duet. A robot plays one part on eight tuned glass bottles while lights over the piano keys guide the pianist through the other. Duet listens, plays along, waits or follows the pianist's pace, and shows how the performance went.</p>
-      <div class="btn-row"><a class="btn cta" href="https://duet-p8mykg.fly.dev/">Try the live demo</a></div>
+      <p class="lede hero-text">Duet turns any song into a duet for a human and a robot, with lights on the keys that guide even a novice pianist at their own pace.</p>
+      <div class="btn-row"><a class="btn cta" href="#demo">Play a duet</a><a class="btn cta secondary" href="https://duet-p8mykg.fly.dev/">Try the live demo</a></div>
     </div>
 
-    <div class="machine" aria-label="Simulation: play a duet with the robot">
+    <div class="machine" id="demo" aria-label="Simulation: play a duet with the robot">
       <div class="machine-head">
         <span class="demo-tag">Simulation</span>
         <span class="part-label">Pre-written examples of the kind of duet the LLM step writes</span>

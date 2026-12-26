@@ -477,6 +477,8 @@ figure img { width: 100%; max-width: 100%; height: auto; display: block; border-
   .render.wide canvas { aspect-ratio: 16 / 9; }
   .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .gallery .wide { grid-column: span 2; }
+  .gallery .tail { grid-column: auto; }
+  .gallery .tail img { aspect-ratio: 4 / 3; }
   .bottle .label, .white { font-size: 0.75rem; }
   .dock3d { grid-template-columns: 1fr; padding: 8px; }
   .dock3d-view { position: sticky; top: calc(53px + env(safe-area-inset-top, 0px)); z-index: 1; min-height: 0; height: min(70vw, 52svh); }
@@ -694,17 +696,33 @@ figure img { width: 100%; max-width: 100%; height: auto; display: block; border-
 
     <div class="gallery">
       <figure class="wide">
+        <img src="img/rig.jpg" alt="The full rig on a workbench: a rectangular aluminum gantry over the rail assembly, with two wine bottles standing underneath" loading="lazy" width="800" height="600">
+        <figcaption>The whole rig. The bottles hang from the top bar of the gantry.</figcaption>
+      </figure>
+      <figure>
+        <img src="img/solenoid.jpg" alt="The carriage plate with a blue-labelled solenoid mounted under a vertical striker rod, riding on two steel rails beside a white timing belt" loading="lazy" width="800" height="1067">
+        <figcaption>The carriage: solenoid underneath, striker rod pointing up.</figcaption>
+      </figure>
+      <figure>
+        <img src="img/motor.jpg" alt="Black stepper motor bolted to an aluminum plate, driving the timing belt, with a proximity sensor below" loading="lazy" width="800" height="1067">
+        <figcaption>Motor end: stepper, pulley and homing sensor.</figcaption>
+      </figure>
+      <figure class="wide">
         <img src="img/rails.jpg" alt="Low view along the two steel rails and white belt toward the carriage and its solenoid" loading="lazy" width="800" height="600">
         <figcaption>Looking down the rails.</figcaption>
       </figure>
       <figure>
+        <img src="img/idler.jpg" alt="Idler pulley on a vertical shaft between split clamp blocks at the end of the rails" loading="lazy" width="800" height="1067">
+        <figcaption>Idler end, where the belt turns around.</figcaption>
+      </figure>
+      <figure class="wide tail">
         <img src="img/bench.jpg" alt="The builder at the workbench in front of a pegboard wall full of hand tools" loading="lazy" width="800" height="450">
         <figcaption>At the bench.</figcaption>
       </figure>
     </div>
 
     <details class="more">
-      <summary>Build details: parts and more photos</summary>
+      <summary>Build details: the parts</summary>
       <div class="more-body">
     <div class="parts-grid">
       <dl class="parts">
@@ -719,25 +737,7 @@ figure img { width: 100%; max-width: 100%; height: auto; display: block; border-
         <div><dt>Bottle finder</dt><dd>Adafruit <code>VL53L1X</code> time-of-flight distance sensor on the carriage; a pass along the rail finds where each bottle is</dd></div>
         <div><dt>Controller</dt><dd>ESP32, the bottle rig. The piano's lights have their own board, the piano rig</dd></div>
       </dl>
-      <figure>
-        <img src="img/solenoid.jpg" alt="The carriage plate with a blue-labelled solenoid mounted under a vertical striker rod, riding on two steel rails beside a white timing belt" loading="lazy" width="800" height="1067">
-        <figcaption>The carriage: solenoid underneath, striker rod pointing up.</figcaption>
-      </figure>
     </div>
-        <div class="gallery">
-          <figure class="wide">
-        <img src="img/rig.jpg" alt="The full rig on a workbench: a rectangular aluminum gantry over the rail assembly, with two wine bottles standing underneath" loading="lazy" width="800" height="600">
-        <figcaption>The whole rig. The bottles hang from the top bar of the gantry.</figcaption>
-      </figure>
-          <figure>
-        <img src="img/motor.jpg" alt="Black stepper motor bolted to an aluminum plate, driving the timing belt, with a proximity sensor below" loading="lazy" width="800" height="1067">
-        <figcaption>Motor end: stepper, pulley and homing sensor.</figcaption>
-      </figure>
-          <figure>
-        <img src="img/idler.jpg" alt="Idler pulley on a vertical shaft between split clamp blocks at the end of the rails" loading="lazy" width="800" height="1067">
-        <figcaption>Idler end, where the belt turns around.</figcaption>
-      </figure>
-        </div>
       </div>
     </details>
   </section>
@@ -822,25 +822,6 @@ figure img { width: 100%; max-width: 100%; height: auto; display: block; border-
       </div>
     </div>
 
-    <details class="more">
-      <summary>More views of the dock</summary>
-      <div class="more-body">
-    <div class="gallery">
-      <figure class="wide">
-        <img src="img/dock-exploded.jpg" alt="Render, exploded from top to bottom: two clamps holding a light strip, a small keyboard, the deck plate, and the box" loading="lazy" width="1200" height="860">
-        <figcaption>R2 — Exploded.</figcaption>
-      </figure>
-      <figure class="wide">
-        <img src="img/dock-inside.jpg" alt="Render of the open box from above: the power bank front left, the USB hub in the middle, the piano rig's board on the right with its microphone and button facing the side" loading="lazy" width="1200" height="720">
-        <figcaption>R3 — Inside.</figcaption>
-      </figure>
-      <figure class="wide">
-        <img src="img/dock-front.jpg" alt="Render of the assembled dock with the keyboard on top" loading="lazy" width="1200" height="860">
-        <figcaption>R4 — Assembled.</figcaption>
-      </figure>
-    </div>
-      </div>
-    </details>
   </section>
 
   <!-- ===================== PROGRESS ===================== -->

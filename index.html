@@ -529,7 +529,7 @@ figure img { width: 100%; max-width: 100%; height: auto; display: block; border-
     <div class="machine" id="demo" aria-label="Simulation: play a duet with the robot">
       <div class="machine-head">
         <span class="demo-tag">Simulation</span>
-        <span class="part-label">Three samples, written ahead of time</span>
+        <span class="part-label">Written ahead of time</span>
       </div>
       <div class="prompt">
         <div class="chips" id="chips" role="group" aria-label="Choose a request"></div>
@@ -558,7 +558,7 @@ figure img { width: 100%; max-width: 100%; height: auto; display: block; border-
           <button class="btn" id="duet-watch" type="button">Play</button>
           <button class="btn secondary" id="duet-play" type="button">Play the piano part on the keys</button>
         </div>
-        <span class="hint" id="duet-status" aria-live="polite">Press Play, or pick another request. Duet writes both parts and both players perform them.</span>
+        <span class="hint" id="duet-status" aria-live="polite">Press Play, or pick another request.</span>
       </div>
     </div>
   </section>
@@ -581,7 +581,7 @@ figure img { width: 100%; max-width: 100%; height: auto; display: block; border-
       <li>
         <span class="n">01 · choose</span>
         <h3>Pick a song</h3>
-        <p>Pick a song, or bring a recording or a MIDI file. AI turns it into a duet: a part for the piano and a part for the bottles.</p>
+        <p>One from the list, a recording or a MIDI file. AI turns it into a duet: a part for the piano and a part for the bottles.</p>
       </li>
       <li>
         <span class="n">02 · play</span>
@@ -596,7 +596,7 @@ figure img { width: 100%; max-width: 100%; height: auto; display: block; border-
       <li>
         <span class="n">04 · review</span>
         <h3>How it went</h3>
-        <p>See how the duet went: the notes hit, the ones early or late, and the ones missed.</p>
+        <p>The notes hit, the ones early or late, and the ones missed.</p>
       </li>
     </ol>
 
@@ -607,7 +607,7 @@ figure img { width: 100%; max-width: 100%; height: auto; display: block; border-
     <div class="section-head">
       <div class="eyebrow">The system</div>
       <h2>How the parts connect</h2>
-      <p class="lede">A song goes into the Hub, the program that runs the duet. The Hub writes both parts, then leads the two players through them.</p>
+      <p class="lede">A song goes into the Hub, the program that runs the duet.</p>
     </div>
 
     <div class="flow" role="img" aria-label="A song goes to the Hub; the Hub drives the piano rig and the bottle rig">
@@ -617,7 +617,7 @@ figure img { width: 100%; max-width: 100%; height: auto; display: block; border-
       <div class="flow-arrow" aria-hidden="true"></div>
       <div class="flow-pair">
         <div class="flow-box"><b>Piano rig</b><span>Lights over the keys and a microphone, for the pianist.</span></div>
-        <div class="flow-box"><b>Bottle rig</b><span>A carriage and a striker under eight bottles: the robot.</span></div>
+        <div class="flow-box"><b>Bottle rig</b><span>The robot: a striker that rides under the bottles.</span></div>
       </div>
     </div>
 
@@ -748,19 +748,19 @@ figure img { width: 100%; max-width: 100%; height: auto; display: block; border-
         <a class="yt-play" href="https://youtu.be/tzQjoWPFCco" data-yt="tzQjoWPFCco" target="_blank" rel="noopener" aria-label="Play video: KeyGlow Product Walkthrough">
           <img src="img/yt-tzQjoWPFCco.jpg" alt="" loading="lazy" width="1280" height="720">
         </a>
-        <figcaption>V1 — KeyGlow product walkthrough.</figcaption>
+        <figcaption>KeyGlow product walkthrough.</figcaption>
       </figure>
       <figure class="yt">
         <a class="yt-play" href="https://youtu.be/eSn9eizmjg0" data-yt="eSn9eizmjg0" target="_blank" rel="noopener" aria-label="Play video: Imagine being played by KeyGlow">
           <img src="img/yt-eSn9eizmjg0.jpg" alt="" loading="lazy" width="1280" height="720">
         </a>
-        <figcaption>V2 — Imagine being played by KeyGlow.</figcaption>
+        <figcaption>Imagine being played by KeyGlow.</figcaption>
       </figure>
       <figure class="yt">
         <a class="yt-play" href="https://youtu.be/MVEPzqU0ilY" data-yt="MVEPzqU0ilY" target="_blank" rel="noopener" aria-label="Play video: Playing Music With KeyGlow">
           <img src="img/yt-MVEPzqU0ilY.jpg" alt="" loading="lazy" width="1280" height="720">
         </a>
-        <figcaption>V3 — Playing music with KeyGlow.</figcaption>
+        <figcaption>Playing music with KeyGlow.</figcaption>
       </figure>
     </div>
 
@@ -771,7 +771,7 @@ figure img { width: 100%; max-width: 100%; height: auto; display: block; border-
       <figure class="render">
         <canvas id="render-a" role="img" aria-label="Clay render of a piano keyboard section with a thin LED strip under the cabinet lip; one key is lit blue."></canvas>
         <span class="render-tag">Concept render</span>
-        <figcaption>R1 — The strip sits under the cabinet lip. One key is lit: E4.</figcaption>
+        <figcaption>The strip sits under the cabinet lip. One key is lit: E4.</figcaption>
       </figure>
       <figure>
         <div class="sketch">
@@ -808,7 +808,7 @@ figure img { width: 100%; max-width: 100%; height: auto; display: block; border-
 
     <div class="block" id="dock">
       <h3 class="sub">KeyGlow Dock</h3>
-      <p class="lede">The portable demo rig: a small keyboard on a box holding the piano rig's board, a USB hub and a battery. Drag the model to turn it, pull its levels apart or tap a part to name it. <a href="dock/">Open it full screen</a>.</p>
+      <p class="lede">The portable demo rig: a small keyboard on a box holding the piano rig's board, a USB hub and a battery. Drag the model to turn it, or tap a part to name it. <a href="dock/">Open it full screen</a>.</p>
       <div class="dock3d" id="dock3d">
         <div class="dock3d-view" id="dock3d-view"><p class="dock3d-wait">The 3D model loads here.</p></div>
         <div class="dock3d-side" id="dock3d-side"></div>

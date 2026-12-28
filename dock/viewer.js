@@ -11,6 +11,8 @@ const LEVELS=[['lights','LED strip and clamps',['strip','clamps']],['piano','Pia
 const LIFT={box:0,keys:46,parts:84,pscrews:136,pegs:158,lid:180,nuts:200,piano:246,strip:298,clamps:316,bscrews:-66};
 // level: [group it rides with, where its tag points]
 const TAG={lights:['strip',[-14,94,82]],piano:['piano',[-4,2,56]],lid:['lid',[-4,0,40]],parts:['parts',[4,4,30]],box:['box',[-6,-4,24]]};
+// electronic part: [its name tag, where the tag sits in the open box, and where once the levels are apart and the lid is over it]
+const PARTS={battery:['Battery',[87,140,32],[128,101,18]],speaker:['Speaker',[270,138,35],[290,102,18]],esp:['ESP32',[198,56,22],[215,20,20]],hub:['USB hub',[84,66,14],[95,58,-6]],boxleds:['LED strip',[314,60,10],[250,3,8]]};
 const INFO={box_left:['Left half of the box','Holds the battery and the USB hub.'],box_right:['Right half of the box','Holds the speaker and the ESP32. All cables leave through one opening at the back.'],logo:['KEYGLOW logo','Presses into the front of the box.'],computer:['COMPUTER label','Points to the one cable opening at the back.'],keys:['Floor bow-tie keys','Press into the floor and lock the two box halves together.'],wall_keys:['Wall bow-tie keys','Thin keys that press into the inside of the front and back walls. They do not show on the outside.'],battery:['Battery','Lies upside down at the back. The orange button lines up with the hole in the back wall.'],speaker:['JBL GO 2 speaker','A plain block at its real size. It lies logo down. Its buttons face the two holes in the back wall.'],cable_pc:['Computer cable','Runs from the hub, under the battery plugs, and out the cable opening at the back.'],cable_piano:['Piano cable','Runs from the battery out the cable opening to the USB port on the piano.'],cable_charge:['JBL charging cable','Runs from the battery to the speaker. It stays inside the box.'],cable_esp:['ESP32 power cable, USB-C','Runs from the battery to the ESP32.'],cable_led:['LED cable for the light strip','Comes down from the strip at the right clamp, goes in through the small hole in the right wall, and runs to the ESP32.'],cable_audio:['Audio cable','Runs from the speaker out the cable opening to the headphone jack on the piano.'],plugs:['Cable plugs','Show how much room the plugs need at the battery, the hub and the ESP32.'],boxleds:['Box LED strip, 8 mm','Stands in the channel along all four walls and lights the pink band.'],esp:['ESP32','Controls the LED strip.'],hub:['USB hub','Connects everything to the computer.'],lid_left:['Left half of the lid','Covers the battery and the hub, and holds up the piano.'],lid_right:['Right half of the lid','Covers the ESP32 and the speaker, and holds up the piano.'],peg_short:['Short pegs','Push into the left lid and press on the battery.'],peg_medium:['Medium pegs','Push into the right lid and press on the ESP32.'],peg_long:['Long peg','Pushes into the left lid and presses on the USB hub.'],piano:['Akai MPK mini play mk3','Its rubber feet sit in the four big holes of the lid.'],leds:['LED strip','Lies behind the keys and shows which one to play.'],clamp_left:['Left clamp','Holds the piano down and the end of the strip in place.'],clamp_right:['Right clamp','Holds the piano down and the wire end of the strip in place.'],box_screws:['Box screws, M3 x 12 mm','Go in from under the box and up into the nuts.'],nuts:['M3 nuts','Drop into the lid before the piano goes on.'],piano_screws:['Piano screws, M2.5 x 14 mm','Go up through the lid, with a washer, into the piano.']};
 const VIEWS={Front:[0,-1,.12],Back:[0,1,.12],Left:[-1,0,.12],Right:[1,0,.12],Top:[0,-.001,1],Bottom:[0,-.001,-1]};
 
@@ -44,6 +46,7 @@ const on=Object.fromEntries(LEVELS.map(l=>[l[0],true])),lvBtn={};let p=0,sel=nul
 const mid=t=>new T.Vector3(159.5,90,42+t*138),half=t=>205+t*62;
 const dist=t=>{const a=Math.tan(cam.fov*Math.PI/360);return Math.max((170+t*300)/2.0/a*1.12,half(t)/a/cam.aspect*1.0)*1.06};
 const tags={};for(const [k,name] of LEVELS)if(TAG[k]){const s=el('span','',name);tagBox.append(s);tags[k]=s}
+const ptags={};for(const k in PARTS){const s=el('span','dv-part',PARTS[k][0]);tagBox.append(s);ptags[k]=s}
 const wake=()=>{if(!raf)raf=requestAnimationFrame(tick)};
 function tick(now){
   raf=0;let more=false;
@@ -55,9 +58,14 @@ function tick(now){
   gl.render(scene,cam);tagpos();if(more)wake();
 }
 function tagpos(){const w=view.clientWidth,h=view.clientHeight,v=new T.Vector3(),used=[];
-  for(const k in tags){const s=tags[k],[g,a]=TAG[k];const show=p>.28&&on[k];s.style.display=show?'':'none';if(!show)continue;
+  for(const k in tags){const s=tags[k],[g,a]=TAG[k];const show=p>.28&&on[k]&&k!=='parts';s.style.display=show?'':'none';if(!show)continue;
     v.set(...a);v.z+=groups[g].position.z;v.project(cam);const W=s.offsetWidth,H=s.offsetHeight;let x=Math.max(6,Math.min(w-W-6,(v.x+1)/2*w-W+18)),y=Math.max(4,Math.min(h-H-4,(1-v.y)/2*h-H/2));
-    for(const [ux,uy,uw] of used)if(Math.abs(uy-y)<H+3&&x<ux+uw+4&&ux<x+W+4)y=uy+H+3;used.push([x,y,W]);s.style.transform=`translate(${x}px,${y}px)`}}
+    for(const [ux,uy,uw] of used)if(Math.abs(uy-y)<H+3&&x<ux+uw+4&&ux<x+W+4)y=uy+H+3;used.push([x,y,W]);s.style.transform=`translate(${x}px,${y}px)`}
+  const seen=on.parts&&(p>.28||(!on.lid&&!on.piano&&(!on.box||cam.position.z>orb.target.z)));
+  for(const k in ptags){const s=ptags[k];s.style.display=seen?'':'none';if(!seen)continue;
+    v.set(...PARTS[k][p>.28&&on.lid?2:1]);v.z+=groups.parts.position.z;v.project(cam);const W=s.offsetWidth,H=s.offsetHeight,x=Math.max(6,Math.min(w-W-6,(v.x+1)/2*w-W/2)),y0=(1-v.y)/2*h-H/2;
+    let y=y0;for(const o of [0,1,-1,2,-2,3,-3,4,-4]){y=Math.max(4,Math.min(h-H-4,y0+o*H*.6));if(!used.some(([ux,uy,uw])=>Math.abs(uy-y)<H+2&&x<ux+uw+3&&ux<x+W+3))break}   // the nearest free height
+    used.push([x,y,W]);s.style.transform=`translate(${x}px,${y}px)`}}
 function setP(t,quiet){const r=cam.position.distanceTo(orb.target)/dist(p),o=mid(p);p=t;for(const k in LIFT)groups[k].position.z=LIFT[k]*t;
   if(!quiet){const n=mid(t),dv=cam.position.clone().sub(orb.target).normalize();orb.target.add(n.sub(o));cam.position.copy(orb.target).addScaledVector(dv,r*dist(t))}}
 function show(){const open=on.box&&!on.lid&&!on.piano&&!on.lights,whole=on.box&&on.lid&&on.piano;for(const [k,v] of [['open',open],['whole',whole],['with',on.parts],['without',!on.parts]])modes[k].setAttribute('aria-pressed',v);for(const [k,,gs] of LEVELS){for(const g of gs)groups[g].visible=on[k];lvBtn[k].setAttribute('aria-pressed',on[k])}if(sel&&!vis(parts[sel][0]))choose(null);wake()}

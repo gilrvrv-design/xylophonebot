@@ -430,6 +430,8 @@ figure img { width: 100%; max-width: 100%; height: auto; display: block; border-
 .dv-lv .dv-btn:first-child::before { content: ""; flex: none; width: 16px; height: 16px; border-radius: 3px; border: 2px solid var(--on); }
 .dv-lv .dv-btn[aria-pressed=true]:first-child::before { background: var(--on); box-shadow: inset 0 0 0 2px var(--ground); }
 .dv-lv .dv-btn[aria-pressed=false]:first-child { color: var(--muted); }
+.dv-seg { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.dv-seg .dv-btn[aria-pressed=true] { background: var(--ink); color: var(--ground); border-color: var(--ink); }
 .dv-views { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
 
 /* ---------- the end ---------- */
@@ -808,7 +810,7 @@ figure img { width: 100%; max-width: 100%; height: auto; display: block; border-
 
     <div class="block" id="dock">
       <h3 class="sub">KeyGlow Dock</h3>
-      <p class="lede">The portable demo rig: a small keyboard on a box holding the piano rig's board, a USB hub and a battery. Drag the model to turn it, pull its levels apart or tap a part to name it. <a href="dock/">Open it full screen</a>.</p>
+      <p class="lede">The portable demo rig: a small keyboard on a box holding the piano rig's board, a USB hub, a battery and a speaker. Drag the model to turn it, open the box, pull its levels apart or tap a part to name it. <a href="dock/">Open it full screen</a>.</p>
       <div class="dock3d" id="dock3d">
         <div class="dock3d-view" id="dock3d-view"><p class="dock3d-wait">The 3D model loads here.</p></div>
         <div class="dock3d-side" id="dock3d-side"></div>

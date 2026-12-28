@@ -11,12 +11,14 @@ const LEVELS=[['lights','LED strip and clamps',['strip','clamps']],['piano','Pia
 const LIFT={box:0,keys:46,parts:84,pscrews:136,pegs:158,lid:180,nuts:200,piano:246,strip:298,clamps:316,bscrews:-66};
 // level: [group it rides with, where its tag points]
 const TAG={lights:['strip',[-14,94,82]],piano:['piano',[-4,2,56]],lid:['lid',[-4,0,40]],parts:['parts',[4,4,30]],box:['box',[-6,-4,24]]};
-const INFO={box_left:['Left half of the box','Holds the battery and the USB hub.'],box_right:['Right half of the box','Holds the ESP32. The piano, charger and LED wires come out here.'],logo:['KEYGLOW logo','Presses into the front of the box.'],ports:['PIANO and CHARGE label','Marks the two cable openings at the back.'],computer:['COMPUTER label','Marks the opening for the hub cable.'],keys:['Bow-tie keys','Press into the floor and lock the two box halves together.'],battery:['Battery','Powers the piano and the lights.'],esp:['ESP32','Controls the LED strip.'],hub:['USB hub','Connects everything to the computer.'],lid_left:['Left half of the lid','Covers the battery and holds up the piano.'],lid_right:['Right half of the lid','Covers the ESP32 and the hub.'],peg_short:['Short pegs','Push into the left lid and press on the battery.'],peg_medium:['Medium pegs','Push into the right lid and press on the ESP32.'],peg_long:['Long pegs','Push into the right lid and press on the USB hub.'],piano:['Akai MPK mini play mk3','Its rubber feet sit in the four big holes of the lid.'],leds:['LED strip','Lies behind the keys and shows which one to play.'],clamp_left:['Left clamp','Holds the piano down and the end of the strip in place.'],clamp_right:['Right clamp','Holds the piano down and the wire end of the strip in place.'],box_screws:['Box screws, M3 x 12 mm','Go in from under the box and up into the nuts.'],nuts:['M3 nuts','Drop into the lid before the piano goes on.'],piano_screws:['Piano screws, M2.5 x 14 mm','Go up through the lid, with a washer, into the piano.']};
+const INFO={box_left:['Left half of the box','Holds the battery and the USB hub.'],box_right:['Right half of the box','Holds the speaker and the ESP32. All cables leave through one opening at the back.'],logo:['KEYGLOW logo','Presses into the front of the box.'],computer:['COMPUTER label','Points to the one cable opening at the back.'],keys:['Floor bow-tie keys','Press into the floor and lock the two box halves together.'],wall_keys:['Wall bow-tie keys','Thin keys that press into the inside of the front and back walls. They do not show on the outside.'],battery:['Battery','Lies upside down at the back. The orange button lines up with the hole in the back wall.'],speaker:['JBL GO 2 speaker','A plain block at its real size. It lies logo down. Its buttons face the two holes in the back wall.'],cable_pc:['Computer cable','Runs from the hub, under the battery plugs, and out the cable opening at the back.'],cable_piano:['Piano cable','Runs from the battery out the cable opening to the USB port on the piano.'],cable_charge:['JBL charging cable','Runs from the battery to the speaker. It stays inside the box.'],cable_esp:['ESP32 power cable, USB-C','Runs from the battery to the ESP32.'],cable_led:['LED cable for the light strip','Comes down from the strip at the right clamp, goes in through the small hole in the right wall, and runs to the ESP32.'],cable_audio:['Audio cable','Runs from the speaker out the cable opening to the headphone jack on the piano.'],plugs:['Cable plugs','Show how much room the plugs need at the battery, the hub and the ESP32.'],boxleds:['Box LED strip, 8 mm','Stands in the channel along all four walls and lights the pink band.'],esp:['ESP32','Controls the LED strip.'],hub:['USB hub','Connects everything to the computer.'],lid_left:['Left half of the lid','Covers the battery and the hub, and holds up the piano.'],lid_right:['Right half of the lid','Covers the ESP32 and the speaker, and holds up the piano.'],peg_short:['Short pegs','Push into the left lid and press on the battery.'],peg_medium:['Medium pegs','Push into the right lid and press on the ESP32.'],peg_long:['Long peg','Pushes into the left lid and presses on the USB hub.'],piano:['Akai MPK mini play mk3','Its rubber feet sit in the four big holes of the lid.'],leds:['LED strip','Lies behind the keys and shows which one to play.'],clamp_left:['Left clamp','Holds the piano down and the end of the strip in place.'],clamp_right:['Right clamp','Holds the piano down and the wire end of the strip in place.'],box_screws:['Box screws, M3 x 12 mm','Go in from under the box and up into the nuts.'],nuts:['M3 nuts','Drop into the lid before the piano goes on.'],piano_screws:['Piano screws, M2.5 x 14 mm','Go up through the lid, with a washer, into the piano.']};
 const VIEWS={Front:[0,-1,.12],Back:[0,1,.12],Left:[-1,0,.12],Right:[1,0,.12],Top:[0,-.001,1],Bottom:[0,-.001,-1]};
 
 // the stage and the controls
 const wait=el('div','dv-wait','Loading the 3D model'),tagBox=el('div','dv-tags'),info=el('div','dv-info');info.setAttribute('role','status');info.hidden=true;
 view.append(wait,tagBox,info);
+const modes={},seg=(title,...bs)=>{const b=el('div','dv-seg');for(const [k,name] of bs){modes[k]=el('button','dv-btn',name);b.append(modes[k])}const s=el('section');s.append(el(heading,'dv-h',title),b);side.append(s)};
+seg('Show',['open','Open box'],['whole','Whole dock']);seg('Parts inside the box',['with','With parts'],['without','Without parts']);
 const ex=el('input'),exLabel=el('label','dv-slider','Pull the levels apart');Object.assign(ex,{type:'range',min:0,max:100,value:0});exLabel.append(ex);side.append(exLabel);
 const group=(title,box)=>{const s=el('section');s.append(el(heading,'dv-h',title),box);side.append(s)};
 const levelsBox=el('div','dv-levels'),viewsBox=el('div','dv-views'),reset=el('button','dv-btn','Start over');
@@ -58,20 +60,24 @@ function tagpos(){const w=view.clientWidth,h=view.clientHeight,v=new T.Vector3()
     for(const [ux,uy,uw] of used)if(Math.abs(uy-y)<H+3&&x<ux+uw+4&&ux<x+W+4)y=uy+H+3;used.push([x,y,W]);s.style.transform=`translate(${x}px,${y}px)`}}
 function setP(t,quiet){const r=cam.position.distanceTo(orb.target)/dist(p),o=mid(p);p=t;for(const k in LIFT)groups[k].position.z=LIFT[k]*t;
   if(!quiet){const n=mid(t),dv=cam.position.clone().sub(orb.target).normalize();orb.target.add(n.sub(o));cam.position.copy(orb.target).addScaledVector(dv,r*dist(t))}}
-function show(){for(const [k,,gs] of LEVELS){for(const g of gs)groups[g].visible=on[k];lvBtn[k].setAttribute('aria-pressed',on[k])}if(sel&&!vis(parts[sel][0]))choose(null);wake()}
+function show(){const open=on.box&&!on.lid&&!on.piano&&!on.lights,whole=on.box&&on.lid&&on.piano;for(const [k,v] of [['open',open],['whole',whole],['with',on.parts],['without',!on.parts]])modes[k].setAttribute('aria-pressed',v);for(const [k,,gs] of LEVELS){for(const g of gs)groups[g].visible=on[k];lvBtn[k].setAttribute('aria-pressed',on[k])}if(sel&&!vis(parts[sel][0]))choose(null);wake()}
 const vis=m=>m.parent.visible;
 function choose(id){if(sel)for(const m of parts[sel]){m.material.emissive.copy(m.userData.e);m.material.emissiveIntensity=m.userData.i}
   sel=id;info.hidden=!id;if(id){for(const m of parts[id]){m.userData.e=m.material.emissive.clone();m.userData.i=m.material.emissiveIntensity;m.material.emissive.setHex(0x1766d6);m.material.emissiveIntensity=.55}
     info.replaceChildren(el('b','',INFO[id][0]),INFO[id][1])}wake()}
-function go(dir,np){const v=cam.position.clone().sub(orb.target),d=v.length(),n=new T.Vector3(...dir).normalize(),q=np===undefined?p:np;
+function go(dir,np){if(np===undefined&&fly&&fly.p!==undefined)np=fly.p;const v=cam.position.clone().sub(orb.target),d=v.length(),n=new T.Vector3(...dir).normalize(),q=np===undefined?p:np;
   let ha=Math.atan2(v.y,v.x),hb=Math.atan2(n.y,n.x),dh=((hb-ha+Math.PI*3)%(Math.PI*2))-Math.PI;
   let D=dist(q);if(Math.abs(n.x)>.9)D*=.72;
   fly={t:performance.now(),d:calm?1:700,a:orb.target.clone(),b:mid(q),da:d,db:D,ha,dh,ea:Math.asin(v.z/d),eb:Math.max(-1.5705,Math.min(1.5705,Math.asin(n.z))),p0:p,p:np};wake()}
 for(const [k,name] of LEVELS){const r=el('div','dv-lv'),a=el('button','dv-btn',name),b=el('button','dv-btn','Only');lvBtn[k]=a;b.setAttribute('aria-label','Show only: '+name);
   a.onclick=()=>{on[k]=!on[k];show()};b.onclick=()=>{const solo=LEVELS.every(l=>on[l[0]]===(l[0]===k));for(const l of LEVELS)on[l[0]]=solo||l[0]===k;show()};r.append(a,b);levelsBox.append(r)}
 for(const n in VIEWS){const b=el('button','dv-btn',n);b.onclick=()=>go(VIEWS[n]);viewsBox.append(b)}
-ex.oninput=e=>{fly=null;setP(e.target.value/100);wake()};
-const HOME=[-.55,-1,.72];
+ex.oninput=e=>{fly=null;if(!on.lid&&!on.piano&&p===0){only(LEVELS.map(l=>l[0]));show()}setP(e.target.value/100);wake()};
+const HOME=[-.55,-1,.72],OPEN=[-.18,-.75,1];
+const only=ks=>{for(const l of LEVELS)on[l[0]]=ks.includes(l[0])};
+modes.open.onclick=()=>{only(on.parts?['box','parts']:['box']);show();go(OPEN,0)};
+modes.whole.onclick=()=>{const q=on.parts;only(LEVELS.map(l=>l[0]));on.parts=q;show();go(HOME,0)};
+for(const [k,v] of [['with',true],['without',false]])modes[k].onclick=()=>{on.parts=v;const hid=p<.1&&(on.lid||on.piano);if(hid)only(v?['box','parts']:['box']);show();if(hid)go(OPEN,0)};
 reset.onclick=()=>{for(const l of LEVELS)on[l[0]]=true;show();choose(null);go(HOME,0)};
 orb.addEventListener('change',wake);orb.addEventListener('start',()=>{fly=null;wake()});
 let dn=null;gl.domElement.addEventListener('pointerdown',e=>dn=[e.clientX,e.clientY]);
@@ -79,6 +85,6 @@ gl.domElement.addEventListener('pointerup',e=>{if(!dn||Math.hypot(e.clientX-dn[0
   const h=ray.intersectObjects(pick.filter(vis),false)[0];choose(h&&h.object.userData.id!==sel?h.object.userData.id:null)});
 let first=true;
 new ResizeObserver(()=>{const w=view.clientWidth,h=view.clientHeight,r=first?1:cam.position.distanceTo(orb.target)/dist(p);cam.aspect=w/h;cam.updateProjectionMatrix();gl.setSize(w,h,false);
-  if(first){first=false;wait.remove();const d=new T.Vector3(...HOME).normalize();orb.target.copy(mid(0));cam.position.copy(mid(0)).addScaledVector(d,dist(0));show();if(!calm)setTimeout(()=>{if(!fly&&p===0){go(HOME,.75)}},900)}
+  if(first){first=false;wait.remove();const d=new T.Vector3(...HOME).normalize();orb.target.copy(mid(0));cam.position.copy(mid(0)).addScaledVector(d,dist(0));show();if(!calm)setTimeout(()=>{if(!fly&&p===0&&on.lid&&on.piano){go(HOME,.75)}},900)}
   else cam.position.sub(orb.target).setLength(r*dist(p)).add(orb.target);wake()}).observe(view);
 };

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tour: how KeyGlow and Duet work</title>
+<meta name="description" content="A scroll tour of KeyGlow, the lights that show the next piano key, and Duet, the robot that plays along on glass bottles: how they work and how they are made.">
+<meta property="og:title" content="Tour: how KeyGlow and Duet work">
+<meta property="og:description" content="Lights that show the next key, and a robot that plays along on glass bottles.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://xylophonebot.com/tour/">
+<meta property="og:image" content="https://xylophonebot.com/img/og.jpg">
+<link rel="canonical" href="https://xylophonebot.com/tour/">
+<meta name="theme-color" content="#07090c">
+<style>
+@font-face{font-family:Besley;font-weight:400;src:url(/tour/besley-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Besley;font-weight:500;src:url(/tour/besley-latin-500-normal.woff2) format("woff2")}
+:root{color-scheme:dark;--dark:#07090c;--ink:#f3efe6;--soft:#a9b0b3;--water:#62bfe0;--pink:#f2849c;--rest:68svh}
+*{box-sizing:border-box}
+html{background:var(--dark);-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);font:400 clamp(20px,2.9svh,24px)/1.4 Besley,Georgia,serif;overflow-x:clip}
+h1,h2,p{margin:0;text-wrap:pretty}
+h1{font-weight:400;font-size:clamp(40px,11.5vw,76px);line-height:1.04;letter-spacing:-.015em}
+h2{font-weight:500;font-size:clamp(28px,7.6vw,42px);line-height:1.1;letter-spacing:-.01em;margin-bottom:.4em}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:2px solid var(--pink);outline-offset:4px;border-radius:3px}
+
+/* the plain page: what is read when the script does not run */
+main{max-width:34em;margin:auto;padding:88px 22px 120px}
+article{margin:0 0 2.2em}
+article img{display:block;width:100%;height:auto;margin:0 0 1em}
+#stage,.js img,#sound{display:none}
+.hint{color:var(--soft);font-size:17px;margin-top:1.1em}
+.try{display:inline-block;margin-top:.9em;padding:.5em 0;text-decoration-color:var(--water);text-underline-offset:.3em;text-decoration-thickness:2px}
+
+/* the strip at the top: how far the tour has come */
+header{position:fixed;z-index:3;inset:0 0 auto;display:flex;align-items:flex-start;gap:14px;padding:calc(10px + env(safe-area-inset-top)) 18px 0;font-size:15px;line-height:1.2;background:linear-gradient(var(--dark) 55%,transparent);height:76px}
+.home{flex:none;text-decoration:none;color:var(--soft);padding:9px 6px 11px 0}
+nav{flex:1;display:flex;gap:12px;max-width:560px}
+nav a{flex:1 1 auto;white-space:nowrap;text-decoration:none;color:var(--soft);padding:9px 0 11px}
+nav a[aria-current]{color:var(--ink)}
+nav i{display:block;height:4px;margin-top:8px;--p:0;
+  background:linear-gradient(90deg,#fff6e6 calc(var(--p)*100%),#39404a 0);
+  -webkit-mask:radial-gradient(circle 2px at 4px 2px,#000 96%,transparent) 0 0/8px 4px repeat-x;mask:radial-gradient(circle 2px at 4px 2px,#000 96%,transparent) 0 0/8px 4px repeat-x}
+
+/* the tour */
+.js main{max-width:none;padding:0;margin:0;position:relative;z-index:1;pointer-events:none}
+.js main .t{pointer-events:auto}
+.js #stage{display:block;position:fixed;inset:0;width:100%;height:100lvh}
+.js article{margin:0;height:calc(var(--len,1.55)*100svh);padding:0 24px}
+.js .t{position:sticky;top:var(--rest);max-width:21em;will-change:opacity;padding-bottom:44px}
+.js #sound{display:block;appearance:none;background:none;border:0;color:var(--ink);font:inherit;padding:9px 0 11px 6px;cursor:pointer;min-width:84px;margin-left:auto;text-align:right}
+.js article:last-child{height:calc(100svh + 1px)}
+@media (min-width:860px),(orientation:landscape) and (max-height:520px){
+  :root{--rest:38svh}
+  body{font-size:clamp(21px,1.75vw,26px)}
+  header{padding-left:5vw;padding-right:5vw}
+  .js article{padding:0 0 0 5vw}
+  .js .t{max-width:min(27vw,15.5em)}
+  h1{font-size:clamp(48px,5.4vw,84px)}
+  h2{font-size:clamp(32px,2.9vw,46px)}
+}
+</style>
+</head>
+<body>
+<canvas id="stage" aria-hidden="true"></canvas>
+<header>
+  <a class="home" href="/" aria-label="Back to the Duet page">←</a>
+  <nav aria-label="Chapters">
+    <a href="#keyglow">KeyGlow<i></i></a>
+    <a href="#duet">Duet<i></i></a>
+    <a href="#made">Build<i></i></a>
+  </nav>
+  <button id="sound" aria-pressed="false">Sound off</button>
+</header>
+<main>
+<article data-s="open" style="--len:1.35"><div class="t">
+  <h1>KeyGlow and Duet</h1>
+  <p class="hint">Lights that show the next key, and a robot that plays along on glass bottles. Scroll to begin.</p></div></article>
+
+<article data-s="strip" id="keyglow"><div class="t"><h2>How KeyGlow works</h2>
+  <p>A strip of lights runs above the piano keys.</p></div></article>
+<article data-s="light"><div class="t">
+  <p>When a key is to be played, the lights over it turn on. They stay on for as long as the note is held.</p></div></article>
+<article data-s="again"><div class="t">
+  <p>Between two notes on the same key, the light goes dark for a moment. The second note shows as a new one.</p></div></article>
+<article data-s="wait" style="--len:1.9"><div class="t">
+  <p>In wait mode, the light stays until the right key is pressed. A wrong key changes nothing.</p></div></article>
+<article data-s="mic" style="--len:1.9"><div class="t">
+  <p>A microphone listens. It knows which note to expect, so it has one question to answer: was it this one?</p></div></article>
+<article data-s="finish"><div class="t">
+  <p>When the song has ended, the whole strip flashes three times.</p></div></article>
+
+<article data-s="bottles" id="duet" style="--len:1.8"><div class="t"><h2>How Duet works</h2>
+  <p>A robot joins the pianist on eight glass bottles. More water makes a lower note.</p></div></article>
+<article data-s="source"><div class="t">
+  <p>A song comes in as a MIDI file, a recording or a description in words.</p></div></article>
+<article data-s="split"><div class="t">
+  <p>It becomes two parts. The pianist takes the tune, and the bottles take a second voice.</p></div></article>
+<article data-s="check" style="--len:2.5"><div class="t">
+  <p>The robot has eight bottles and one striker. What it could not play is repaired before the song starts.</p></div></article>
+<article data-s="travel" style="--len:1.8"><div class="t">
+  <p>The carriage leaves as late as it can, so the bottle behind it has time to ring.</p></div></article>
+<article data-s="strike"><div class="t">
+  <p>The striker fires just before the beat. The sound lands on it.</p></div></article>
+<article data-s="play" style="--len:5.4"><div class="t">
+  <p>Ode to Joy, with the scroll as the pianist. Each lit key waits for it, and so does the robot.</p></div></article>
+
+<article data-s="dock" id="made"><div class="t"><h2>How they are made</h2>
+  <p>KeyGlow has a dock, a printed case under a small keyboard. It is designed, but not yet assembled.</p></div>
+  <img id="i_all" alt="Computer model of the KeyGlow dock under a small red and black keyboard, with a strip of lights over the keys" src="/tour/s_all.webp"></article>
+<article data-s="layers" style="--len:1.9"><div class="t">
+  <p>Everything stacks: the case, the electronics, a lid, the keyboard and the lights.</p></div>
+  <img id="i_box" alt="" src="/tour/s_box.webp"><img id="i_parts" alt="" src="/tour/s_parts.webp"><img id="i_lid" alt="" src="/tour/s_lid.webp"><img id="i_piano" alt="" src="/tour/s_piano.webp"><img id="i_strip" alt="" src="/tour/s_strip.webp"></article>
+<article data-s="inside"><div class="t">
+  <p>In the case are a battery, a USB hub, a speaker and an SP805E, the small board that runs the lights and has the microphone.</p></div>
+  <img id="i_inside" alt="The open case, with the battery, the USB hub, the speaker and the controller in place" src="/tour/s_inside.webp"></article>
+<article data-s="rig" style="--len:2"><div class="t">
+  <p>For the bottles, a motor and a belt pull a carriage along two steel rods. A sensor finds the start of the rail.</p></div></article>
+<article data-s="coil"><div class="t">
+  <p>On the carriage, an electric coil pushes a rod up at the bottle. A longer push makes a louder note.</p></div></article>
+<article data-s="bench"><div class="t">
+  <p>On the workbench, one ESP32 board runs the bottles through jumper wires. For now, a relay switches the striker.</p></div>
+  <img id="i_relay" alt="Photo of the blue relay module on the workbench, with jumper wires" src="/tour/relay.webp"><img id="i_driver" alt="Photo of the motor driver board with coloured wires" src="/tour/driver.webp"></article>
+<article data-s="hub" style="--len:2"><div class="t">
+  <p>A program called the Hub plans the song and sends each command early. The boards keep it until its time, so both play together.</p></div></article>
+<article data-s="virtual" style="--len:1.8"><div class="t">
+  <p>The live demo has a virtual rig. The motor, striker and lights are simulated. The code that runs them is the real rig’s own.</p></div></article>
+<article data-s="tests" style="--len:1.8"><div class="t">
+  <p>In the tests, a virtual pianist plays every built-in song. Each note must come once, on time, and last as long as written.</p></div></article>
+<article data-s="end"><div class="t">
+  <p>The virtual rig plays in a web browser. The real one is on the bench, and its timing is still to be measured.</p>
+  <a class="try" href="https://duet-p8mykg.fly.dev/">Play with the virtual rig</a></div></article>
+</main>
+<script src="/tour/tour.js"></script>
+</body>
+</html>
